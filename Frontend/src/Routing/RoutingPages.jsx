@@ -20,6 +20,7 @@ import PriceSetting from '../pages/owner/PriceSetting';
 import Salesperson from './../pages/disributors/Salesperson';
 import InsertSale from './../pages/disributors/InsertSale';
 import AssignedStock from './../pages/disributors/AssignedStock';
+import SellingHistory from './../pages/disributors/SellingHistory';
 
 /**
  * Returns the default dashboard path for a given user role.
@@ -99,6 +100,8 @@ const RoutingPages = ({ user, setUser, loading, onLogout }) => {
           <Route index element={<Salesperson />} />
           <Route path="assignedStock" element={<AssignedStock />} />
           <Route path="insertSale" element={<InsertSale />} />
+          <Route path="distributionHistory" element={<DistributionHistory />} />
+          <Route path="sellingHistory" element={<SellingHistory />} />
         </Route> 
 
         {/* StockKeeper Module */}

@@ -321,15 +321,22 @@ export const recordStockDistribution = async ({
 /**
  * Fetch full distribution history log with joined sales reps, stockkeepers, and items.
  * @param {number} limit - Maximum number of records
+ * @param {string|null} salesPersonId - Optional UUID to filter distributions for a specific sales rep
  */
-export const fetchDistributionHistory = async (limit = 50) => {
-  const { data, error } = await supabase
+export const fetchDistributionHistory = async (limit = 100, salesPersonId = null) => {
+  let query = supabase
     .from("distributions")
     .select(
       "*, sales_rep:sales_person_id(id, name, phone, role), keeper:stockkeeper_id(id, name, phone, role), distribution_items(*, product_types(*))"
     )
     .order("distribution_date", { ascending: false })
     .limit(limit);
+
+  if (salesPersonId) {
+    query = query.eq("sales_person_id", salesPersonId);
+  }
+
+  const { data, error } = await query;
 
   if (error) {
     console.error("Error fetching distribution history:", error);

@@ -46,7 +46,7 @@ export const fetchAssignedStock = async (salesPersonId) => {
     .from("users")
     .select("id, name, phone, role, is_active")
     .eq("id", salesPersonId)
-    .single();
+    .select().single();
 
   if (repErr) {
     console.error("Error fetching rep profile:", repErr);
@@ -208,7 +208,7 @@ export const recordSale = async ({ salesPersonId, items, notes = null }) => {
         notes,
       },
     ])
-    .single();
+    .select().single();
 
   if (hdrErr) {
     console.error("Error inserting sales record:", hdrErr);
@@ -247,10 +247,31 @@ export const fetchAllSalesRecords = async (limit = 100) => {
     .select("*, users(id, name, phone, role), sales_record_items(*, product_types(*))")
     .order("sale_date", { ascending: false })
     .limit(limit);
+  if (error) { console.error("Error fetching all sales records:", error); throw error; }
+  return data || [];
+};
 
+/**
+ * Fetch sales history for a specific sales representative (or all reps if null).
+ * @param {string|null} salesPersonId - UUID of the sales rep or 'all' to fetch all.
+ * @param {number} limit - Max records to return (default 100).
+ */
+export const fetchSalesHistoryByRep = async (salesPersonId = null, limit = 100) => {
+  let query = supabase
+    .from("sales_records")
+    .select("*, users(id, name, phone, role), sales_record_items(*, product_types(*))")
+    .order("sale_date", { ascending: false })
+    .limit(limit);
+
+  if (salesPersonId && salesPersonId !== "all") {
+    query = query.eq("sales_person_id", salesPersonId);
+  }
+
+  const { data, error } = await query;
   if (error) {
-    console.error("Error fetching all sales records:", error);
+    console.error("Error fetching sales history:", error);
     throw error;
   }
   return data || [];
 };
+

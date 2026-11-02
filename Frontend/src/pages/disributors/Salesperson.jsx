@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from "react";
-import { Package, FileText, BarChart3 } from "lucide-react";
+import { Package, FileText, BarChart3, Truck } from "lucide-react";
 
 import AssignedStock from "./AssignedStock";
 import InsertSale from "./InsertSale";
 import SellingHistory from "./SellingHistory";
+import DistributionHistory from "../../component/DistributionHistory";
 
 const sectionConfig = [
   {
@@ -27,10 +28,17 @@ const sectionConfig = [
     icon: BarChart3,
     component: SellingHistory,
   },
+  {
+    id: "distributionHistory",
+    label: "የተላለፈ ታሪክ (Distribution History)",
+    description: "ከመጋዘን ለእርስዎ የተሰጡ የውሃ እቃዎች ሙሉ ታሪክ።",
+    icon: Truck,
+    component: DistributionHistory,
+  },
 ];
 
 function Salesperson() {
-  const [activeSection, setActiveSection] = useState(sectionConfig[0].id);
+  const [activeSection, setActiveSection] = useState('history');
 
   const activeMeta = useMemo(
     () => sectionConfig.find((section) => section.id === activeSection) ?? sectionConfig[0],

@@ -186,7 +186,7 @@ export default function InsertSale() {
               <td colSpan={4} className="px-4 py-2">
                 Total
               </td>
-              <td className="px-4 py-2">{totalAmount.toLocaleString()} ETB</td>
+              <td className="px-4 py-2">{(totalAmount ?? 0).toLocaleString()} ETB</td>
             </tr>
           </tbody>
         </table>
