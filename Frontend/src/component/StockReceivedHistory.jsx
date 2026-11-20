@@ -154,25 +154,25 @@ const StockReceivedHistory = () => {
   const uniqueBatches = new Set(filteredRows.map((r) => r.receiptId)).size;
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto font-sans p-2 sm:p-4">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-slate-100 space-y-6 p-4 sm:p-6 max-w-7xl mx-auto font-sans">
       {/* Top Header Card */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-slate-900/80 backdrop-blur-md p-5 rounded-2xl border border-slate-700 shadow-lg">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={() => navigate("/StockKeeper")}
-            className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-all"
+            className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-slate-400 bg-slate-800 border border-slate-600 rounded-lg hover:bg-slate-700 hover:text-white transition-all"
             title="Back to Stock Keeper Dashboard"
           >
             <ArrowLeft size={16} />
             <span>ወደ ዳሽቦርድ (Dashboard)</span>
           </button>
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-              <Package className="text-emerald-600" size={24} />
+            <h1 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+              <Package className="text-emerald-400" size={24} />
               📦 የተረከቡ እቃዎች ታሪክ (Stock Received History)
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+            <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
               ከፋብሪካ የተረከቧቸው የውሃ እቃዎች የቀጥታ ታሪክ (Direct factory delivery intake synchronized with Supabase)
             </p>
           </div>
@@ -182,7 +182,7 @@ const StockReceivedHistory = () => {
           type="button"
           onClick={() => loadHistory(true)}
           disabled={loading || refreshing}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 active:scale-95 disabled:opacity-50 rounded-xl shadow-sm transition-all self-start sm:self-auto"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 active:scale-95 disabled:opacity-50 rounded-xl shadow-lg shadow-blue-600/25 transition-all self-start sm:self-auto"
         >
           <RefreshCw size={16} className={refreshing ? "animate-spin" : ""} />
           <span>{refreshing ? "እያደሰ ነው..." : "ያድሱ (Refresh)"}</span>
@@ -192,95 +192,95 @@ const StockReceivedHistory = () => {
       {/* KPI Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Cases Received */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+        <div className="bg-slate-900/80 backdrop-blur-md p-5 rounded-2xl border border-slate-700 shadow-lg flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               የተረከቡት ካርቶኖች (Total Cases)
             </p>
-            <p className="text-2xl font-extrabold text-slate-900 mt-1">
+            <p className="text-2xl font-extrabold text-white mt-1">
               {totalCases.toLocaleString()}
               <span className="text-xs font-normal text-slate-500 ml-1">ካርቶን/ደርዘን</span>
             </p>
-            <p className="text-xs text-slate-400 mt-1">{filteredRows.length} የርክክብ መስመሮች</p>
+            <p className="text-xs text-slate-500 mt-1">{filteredRows.length} የርክክብ መስመሮች</p>
           </div>
-          <div className="p-3 bg-blue-50 text-blue-600 rounded-xl">
+          <div className="p-3 bg-blue-500/20 text-blue-400 rounded-xl border border-blue-500/30">
             <Package size={24} />
           </div>
         </div>
 
         {/* Total Bottles Received */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+        <div className="bg-slate-900/80 backdrop-blur-md p-5 rounded-2xl border border-slate-700 shadow-lg flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               ጠቅላላ ቦታል (Total Bottles)
             </p>
-            <p className="text-2xl font-extrabold text-indigo-600 mt-1">
+            <p className="text-2xl font-extrabold text-blue-400 mt-1">
               {totalBottles.toLocaleString()}
               <span className="text-xs font-normal text-slate-500 ml-1">ነጠላ ቦታል</span>
             </p>
-            <p className="text-xs text-slate-400 mt-1">ከፋብሪካ የገባ</p>
+            <p className="text-xs text-slate-500 mt-1">ከፋብሪካ የገባ</p>
           </div>
-          <div className="p-3 bg-indigo-50 text-indigo-600 rounded-xl">
+          <div className="p-3 bg-indigo-500/20 text-indigo-400 rounded-xl border border-indigo-500/30">
             <Milk size={24} />
           </div>
         </div>
 
         {/* Total Received Value */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+        <div className="bg-slate-900/80 backdrop-blur-md p-5 rounded-2xl border border-slate-700 shadow-lg flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               ጠቅላላ የተረከቡ ዋጋ (Total Value)
             </p>
-            <p className="text-2xl font-extrabold text-emerald-700 mt-1">
+            <p className="text-2xl font-extrabold text-emerald-400 mt-1">
               {totalReceivedValue.toLocaleString()}
-              <span className="text-xs font-normal text-emerald-600 ml-1">ETB</span>
+              <span className="text-xs font-normal text-slate-500 ml-1">ETB</span>
             </p>
-            <p className="text-xs text-slate-400 mt-1">የፋብሪካ ግዥ ዋጋ ግምት</p>
+            <p className="text-xs text-slate-500 mt-1">የፋብሪካ ግዥ ዋጋ ግምት</p>
           </div>
-          <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
+          <div className="p-3 bg-emerald-500/20 text-emerald-400 rounded-xl border border-emerald-500/30">
             <DollarSign size={24} />
           </div>
         </div>
 
         {/* Delivery Batches */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+        <div className="bg-slate-900/80 backdrop-blur-md p-5 rounded-2xl border border-slate-700 shadow-lg flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               የማድረስ ብዛት (Deliveries Count)
             </p>
-            <p className="text-2xl font-extrabold text-slate-900 mt-1">
+            <p className="text-2xl font-extrabold text-white mt-1">
               {uniqueBatches.toLocaleString()}
               <span className="text-xs font-normal text-slate-500 ml-1">ጊዜያት</span>
             </p>
-            <p className="text-xs text-slate-400 mt-1">የተመዘገቡ የፋብሪካ ርክክቦች</p>
+            <p className="text-xs text-slate-500 mt-1">የተመዘገቡ የፋብሪካ ርክክቦች</p>
           </div>
-          <div className="p-3 bg-amber-50 text-amber-600 rounded-xl">
+          <div className="p-3 bg-amber-500/20 text-amber-400 rounded-xl border border-amber-500/30">
             <History size={24} />
           </div>
         </div>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div className="bg-slate-900/80 backdrop-blur-md p-4 rounded-2xl border border-slate-700 shadow-lg flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         {/* Search Input */}
         <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
           <input
             type="text"
             placeholder="ፈልግ (በመጠን፣ በሰራተኛ ስም፣ ወይም በቀን)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-slate-50 focus:bg-white"
+            className="w-full pl-10 pr-4 py-2 border border-slate-600 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-slate-950/50 placeholder-slate-500 text-white"
           />
         </div>
 
         {/* Time Filters */}
-        <div className="flex items-center bg-slate-100 p-1 rounded-xl self-start md:self-auto">
+        <div className="flex items-center bg-slate-950/50 p-1 rounded-xl border border-slate-700 self-start md:self-auto">
           <button
             type="button"
             onClick={() => setTimeFilter("all")}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-              timeFilter === "all" ? "bg-white text-blue-700 shadow-xs" : "text-slate-600 hover:text-slate-900"
+              timeFilter === "all" ? "bg-blue-600 text-white shadow-xs" : "text-slate-400 hover:text-slate-200"
             }`}
           >
             ሁሉም (All)
@@ -289,7 +289,7 @@ const StockReceivedHistory = () => {
             type="button"
             onClick={() => setTimeFilter("today")}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-              timeFilter === "today" ? "bg-white text-blue-700 shadow-xs" : "text-slate-600 hover:text-slate-900"
+              timeFilter === "today" ? "bg-blue-600 text-white shadow-xs" : "text-slate-400 hover:text-slate-200"
             }`}
           >
             ዛሬ (Today)
@@ -298,7 +298,7 @@ const StockReceivedHistory = () => {
             type="button"
             onClick={() => setTimeFilter("weekly")}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-              timeFilter === "weekly" ? "bg-white text-blue-700 shadow-xs" : "text-slate-600 hover:text-slate-900"
+              timeFilter === "weekly" ? "bg-blue-600 text-white shadow-xs" : "text-slate-400 hover:text-slate-200"
             }`}
           >
             ይህ ሳምንት (Week)
@@ -307,7 +307,7 @@ const StockReceivedHistory = () => {
             type="button"
             onClick={() => setTimeFilter("monthly")}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-              timeFilter === "monthly" ? "bg-white text-blue-700 shadow-xs" : "text-slate-600 hover:text-slate-900"
+              timeFilter === "monthly" ? "bg-blue-600 text-white shadow-xs" : "text-slate-400 hover:text-slate-200"
             }`}
           >
             ይህ ወር (Month)
@@ -317,11 +317,11 @@ const StockReceivedHistory = () => {
 
       {/* Error Banner */}
       {error && (
-        <div className="p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm flex items-center justify-between">
+        <div className="p-4 bg-red-900/20 border border-red-800/50 rounded-xl text-red-300 text-sm flex items-center justify-between">
           <span>{error}</span>
           <button
             onClick={() => loadHistory(true)}
-            className="px-3 py-1 bg-red-600 text-white rounded-lg text-xs font-semibold hover:bg-red-700"
+            className="px-3 py-1 bg-red-600 text-white rounded-lg text-xs font-semibold hover:bg-red-500"
           >
             እንደገና ሞክር (Retry)
           </button>
@@ -329,17 +329,17 @@ const StockReceivedHistory = () => {
       )}
 
       {/* Table Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="p-5 border-b border-slate-100 flex items-center justify-between flex-wrap gap-2">
+      <div className="bg-slate-900/80 backdrop-blur-md rounded-2xl border border-slate-700 shadow-lg overflow-hidden">
+        <div className="p-5 border-b border-slate-800 bg-slate-950/70 flex items-center justify-between flex-wrap gap-2">
           <div>
-            <h2 className="text-lg font-bold text-slate-800">
+            <h2 className="text-lg font-bold text-white">
               የፋብሪካ ርክክብ ዝርዝር ሰንጠረዥ (Factory Deliveries Breakdown)
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-400">
               ከፋብሪካ የተረከቧቸው እቃዎች እና ዋጋ ዝርዝር
             </p>
           </div>
-          <div className="text-xs text-slate-400 flex items-center gap-1">
+          <div className="text-xs text-slate-500 flex items-center gap-1">
             <Clock size={14} />
             {filteredRows.length} የተመዘገቡ መስመሮች
           </div>
@@ -348,7 +348,7 @@ const StockReceivedHistory = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50 text-slate-600 text-xs font-bold uppercase tracking-wider border-b border-slate-200">
+              <tr className="bg-slate-950/50 text-slate-400 text-xs font-bold uppercase tracking-wider border-b border-slate-800">
                 <th className="py-3.5 px-4 text-center w-14">ተ.ቁ</th>
                 <th className="py-3.5 px-4">የውሃ መጠን (Bottle Size)</th>
                 <th className="py-3.5 px-4 text-right">የተረከቡት ብዛት (Cases)</th>
@@ -360,12 +360,12 @@ const StockReceivedHistory = () => {
                 <th className="py-3.5 px-4 text-center">ቀን (Date)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-sm text-slate-700">
+            <tbody className="divide-y divide-slate-800 text-sm text-slate-300">
               {loading ? (
                 <tr>
-                  <td colSpan="9" className="py-12 text-center text-slate-400">
+                  <td colSpan="9" className="py-12 text-center text-slate-500">
                     <div className="flex flex-col items-center justify-center gap-3">
-                      <RefreshCw size={24} className="animate-spin text-blue-600" />
+                      <RefreshCw size={24} className="animate-spin text-blue-400" />
                       <span>የተረከቡ እቃዎች ታሪክ እየተጫነ ነው (Loading factory stock receipts)...</span>
                     </div>
                   </td>
@@ -380,36 +380,36 @@ const StockReceivedHistory = () => {
                 filteredRows.map((item, index) => (
                   <tr
                     key={item.id}
-                    className="hover:bg-slate-50/80 transition-colors"
+                    className="hover:bg-slate-800/30 transition-colors"
                   >
-                    <td className="py-3.5 px-4 text-center font-medium text-slate-400">
+                    <td className="py-3.5 px-4 text-center font-medium text-slate-500">
                       {index + 1}
                     </td>
-                    <td className="py-3.5 px-4 font-semibold text-slate-900">
+                    <td className="py-3.5 px-4 font-semibold text-white">
                       {item.category}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-bold text-slate-900">
+                    <td className="py-3.5 px-4 text-right font-bold text-white">
                       {item.quantity.toLocaleString()}
                       <span className="text-xs font-normal text-slate-500 ml-1">ካርቶን</span>
                     </td>
-                    <td className="py-3.5 px-4 text-right text-slate-600 font-medium">
+                    <td className="py-3.5 px-4 text-right text-slate-400 font-medium">
                       {item.bottlesPerPacket}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-medium text-slate-800">
+                    <td className="py-3.5 px-4 text-right font-medium text-white">
                       {item.totalBottles.toLocaleString()}
                     </td>
-                    <td className="py-3.5 px-4 text-right text-slate-700">
+                    <td className="py-3.5 px-4 text-right text-slate-400">
                       {item.unitPrice.toLocaleString()} ETB
                     </td>
-                    <td className="py-3.5 px-4 text-right font-bold text-emerald-700">
+                    <td className="py-3.5 px-4 text-right font-bold text-emerald-400">
                       {item.totalValue.toLocaleString()} ETB
                     </td>
-                    <td className="py-3.5 px-4 text-slate-600 text-xs">
+                    <td className="py-3.5 px-4 text-slate-400 text-xs">
                       {item.keeperName}
                     </td>
                     <td className="py-3.5 px-4 text-center text-xs text-slate-500">
                       <div>{item.date}</div>
-                      {item.time && <div className="text-[10px] text-slate-400">{item.time}</div>}
+                      {item.time && <div className="text-[10px] text-slate-500">{item.time}</div>}
                     </td>
                   </tr>
                 ))
@@ -417,19 +417,19 @@ const StockReceivedHistory = () => {
             </tbody>
             {filteredRows.length > 0 && (
               <tfoot>
-                <tr className="bg-slate-100/80 font-bold text-slate-900 border-t-2 border-slate-200 text-sm">
-                  <td colSpan="2" className="py-4 px-4 text-slate-800 uppercase tracking-wide">
+                <tr className="bg-slate-950/50 font-bold text-white border-t-2 border-slate-800 text-sm">
+                  <td colSpan="2" className="py-4 px-4 text-white uppercase tracking-wide">
                     ጠቅላላ ድምር (Grand Total)
                   </td>
-                  <td className="py-4 px-4 text-right text-blue-700 font-extrabold text-base">
+                  <td className="py-4 px-4 text-right text-blue-400 font-extrabold text-base">
                     {totalCases.toLocaleString()} ካርቶን
                   </td>
                   <td className="py-4 px-4 text-right text-slate-500">-</td>
-                  <td className="py-4 px-4 text-right text-slate-800">
+                  <td className="py-4 px-4 text-right text-white">
                     {totalBottles.toLocaleString()} ቦታል
                   </td>
                   <td className="py-4 px-4 text-right text-slate-500">-</td>
-                  <td className="py-4 px-4 text-right text-emerald-700 font-extrabold text-base">
+                  <td className="py-4 px-4 text-right text-emerald-400 font-extrabold text-base">
                     {totalReceivedValue.toLocaleString()} ETB
                   </td>
                   <td colSpan="2" className="py-4 px-4 text-center text-xs text-slate-500">

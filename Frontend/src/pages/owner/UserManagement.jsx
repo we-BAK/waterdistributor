@@ -55,27 +55,27 @@ export default function UserManagement({ onUserAdded }) {
   };
 
   return (
-    <div className="max-w-xl mx-auto bg-white p-8 rounded-xl border shadow-sm">
+    <div className="max-w-xl mx-auto bg-slate-900/80 backdrop-blur-md border border-slate-700 p-8 rounded-2xl shadow-2xl text-slate-100">
       <div className="flex items-center gap-3 mb-6">
-        <div className="p-2 bg-blue-50 text-blue-600 rounded-lg">
+        <div className="p-2 bg-blue-500/20 text-blue-400 rounded-lg">
           <UserPlus className="w-6 h-6" />
         </div>
         <div>
-          <h2 className="text-xl font-bold text-gray-900">Register New User</h2>
-          <p className="text-sm text-gray-500">Create login credentials and assign system roles</p>
+          <h2 className="text-xl font-bold text-white">Register New User</h2>
+          <p className="text-sm text-slate-400">Create login credentials and assign system roles</p>
         </div>
       </div>
 
       {error && (
-        <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 shrink-0 text-red-500" />
+        <div className="mb-4 p-3 bg-red-950/50 border border-red-800/50 text-red-300 text-sm rounded-lg flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
           <span>{error}</span>
         </div>
       )}
 
       {success && (
-        <div className="mb-4 p-3 bg-green-50 border border-green-200 text-green-700 text-sm rounded-lg flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 shrink-0 text-green-500" />
+        <div className="mb-4 p-3 bg-emerald-950/50 border border-emerald-800/50 text-emerald-300 text-sm rounded-lg flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
           <span>{success}</span>
         </div>
       )}
@@ -83,9 +83,9 @@ export default function UserManagement({ onUserAdded }) {
       <form onSubmit={handleRegisterUser} className="space-y-4">
         {/* Full Name */}
         <div>
-          <label className="block text-xs font-medium text-gray-700 mb-1">Full Name</label>
+          <label className="block text-xs font-semibold text-slate-400 mb-1 uppercase tracking-wider">Full Name</label>
           <div className="relative">
-            <User className="w-4 h-4 absolute left-3 top-3 text-gray-400" />
+            <User className="w-4 h-4 absolute left-3 top-3 text-slate-500" />
             <input
               type="text"
               name="name"
@@ -93,16 +93,16 @@ export default function UserManagement({ onUserAdded }) {
               onChange={handleChange}
               placeholder="Abebe Kebede"
               required
-              className="w-full pl-10 pr-3 py-2.5 border rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+              className="w-full pl-10 pr-3 py-2.5 bg-slate-950/50 border border-slate-700 rounded-xl text-sm text-white focus:ring-2 focus:ring-blue-500 outline-none placeholder-slate-500"
             />
           </div>
         </div>
 
         {/* Email Address */}
         <div>
-          <label className="block text-xs font-medium text-gray-700 mb-1">Email Address (Login ID)</label>
+          <label className="block text-xs font-semibold text-slate-400 mb-1 uppercase tracking-wider">Email Address (Login ID)</label>
           <div className="relative">
-            <Mail className="w-4 h-4 absolute left-3 top-3 text-gray-400" />
+            <Mail className="w-4 h-4 absolute left-3 top-3 text-slate-500" />
             <input
               type="email"
               name="email"
@@ -110,16 +110,16 @@ export default function UserManagement({ onUserAdded }) {
               onChange={handleChange}
               placeholder="user@waterapp.com"
               required
-              className="w-full pl-10 pr-3 py-2.5 border rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+              className="w-full pl-10 pr-3 py-2.5 bg-slate-950/50 border border-slate-700 rounded-xl text-sm text-white focus:ring-2 focus:ring-blue-500 outline-none placeholder-slate-500"
             />
           </div>
         </div>
 
         {/* Password */}
         <div>
-          <label className="block text-xs font-medium text-gray-700 mb-1">Password</label>
+          <label className="block text-xs font-semibold text-slate-400 mb-1 uppercase tracking-wider">Password</label>
           <div className="relative">
-            <Lock className="w-4 h-4 absolute left-3 top-3 text-gray-400" />
+            <Lock className="w-4 h-4 absolute left-3 top-3 text-slate-500" />
             <input
               type="password"
               name="password"
@@ -128,16 +128,16 @@ export default function UserManagement({ onUserAdded }) {
               placeholder="••••••••"
               required
               minLength={6}
-              className="w-full pl-10 pr-3 py-2.5 border rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+              className="w-full pl-10 pr-3 py-2.5 bg-slate-950/50 border border-slate-700 rounded-xl text-sm text-white focus:ring-2 focus:ring-blue-500 outline-none placeholder-slate-500"
             />
           </div>
         </div>
 
         {/* Phone Number */}
         <div>
-          <label className="block text-xs font-medium text-gray-700 mb-1">Phone Number</label>
+          <label className="block text-xs font-semibold text-slate-400 mb-1 uppercase tracking-wider">Phone Number</label>
           <div className="relative">
-            <Phone className="w-4 h-4 absolute left-3 top-3 text-gray-400" />
+            <Phone className="w-4 h-4 absolute left-3 top-3 text-slate-500" />
             <input
               type="tel"
               name="phone"
@@ -145,21 +145,21 @@ export default function UserManagement({ onUserAdded }) {
               onChange={handleChange}
               placeholder="+251 911 234 567"
               required
-              className="w-full pl-10 pr-3 py-2.5 border rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+              className="w-full pl-10 pr-3 py-2.5 bg-slate-950/50 border border-slate-700 rounded-xl text-sm text-white focus:ring-2 focus:ring-blue-500 outline-none placeholder-slate-500"
             />
           </div>
         </div>
 
         {/* Role Selection */}
         <div>
-          <label className="block text-xs font-medium text-gray-700 mb-1">System Role</label>
+          <label className="block text-xs font-semibold text-slate-400 mb-1 uppercase tracking-wider">System Role</label>
           <div className="relative">
-            <Shield className="w-4 h-4 absolute left-3 top-3 text-gray-400" />
+            <Shield className="w-4 h-4 absolute left-3 top-3 text-slate-500" />
             <select
               name="role"
               value={formData.role}
               onChange={handleChange}
-              className="w-full pl-10 pr-3 py-2.5 border rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none"
+              className="w-full pl-10 pr-3 py-2.5 bg-slate-950/50 border border-slate-700 rounded-xl text-sm text-white focus:ring-2 focus:ring-blue-500 outline-none"
             >
               <option value="Sales">Sales</option>
               <option value="Stockkeeper">Stockkeeper</option>
@@ -171,7 +171,7 @@ export default function UserManagement({ onUserAdded }) {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-2.5 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 text-sm disabled:opacity-50 mt-6"
+          className="w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold rounded-xl hover:from-blue-500 hover:to-indigo-500 transition-all flex items-center justify-center gap-2 text-sm disabled:opacity-50 cursor-pointer mt-6"
         >
           {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <UserPlus className="w-4 h-4" />}
           <span>{loading ? "Registering User..." : "Create User Account"}</span>
