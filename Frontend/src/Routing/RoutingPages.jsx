@@ -25,6 +25,7 @@ import SellingHistory from './../pages/disributors/SellingHistory';
 /**
  * Returns the default dashboard path for a given user role.
  */
+// eslint-disable-next-line react-refresh/only-export-components
 export const getRoleDashboard = (role) => {
   if (!role) return '/login';
   const normalized = role.trim().toLowerCase();

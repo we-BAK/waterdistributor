@@ -18,13 +18,11 @@ export default function Login({ onLoginSuccess }) {
 
     try {
       const { user } = await loginUser(email, password);
-      
-      // Notify parent App component to update user state
+
       if (typeof onLoginSuccess === "function") {
         onLoginSuccess(user);
       }
 
-      // Explicitly redirect to dashboard based on role
       const targetPath = getRoleDashboard(user?.role);
       navigate(targetPath, { replace: true });
     } catch (err) {
@@ -35,30 +33,29 @@ export default function Login({ onLoginSuccess }) {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 px-4 py-12 relative overflow-hidden">
-      {/* Decorative background glow effects */}
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-indigo-100 to-blue-100 px-4 py-12 relative overflow-hidden">
       <div className="absolute -top-40 -left-40 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
       <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-      <div className="max-w-md w-full bg-slate-900/80 backdrop-blur-xl p-8 rounded-2xl border border-slate-800 shadow-2xl relative z-10">
+      <div className="max-w-md w-full bg-white backdrop-blur-xl p-8 rounded-2xl border border-blue-200 shadow-2xl relative z-10">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 bg-blue-600/20 text-blue-400 rounded-2xl mb-4 border border-blue-500/30 shadow-inner">
+          <div className="inline-flex items-center justify-center w-14 h-14 bg-blue-600/20 text-blue-600 rounded-2xl mb-4 border border-blue-200 shadow-inner">
             <Droplet className="w-7 h-7" />
           </div>
-          <h2 className="text-2xl font-extrabold text-white tracking-tight">Water Distribution System</h2>
-          <p className="text-xs text-slate-400 mt-1.5 uppercase tracking-wider font-medium">Enterprise Management Portal</p>
+          <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">Water Distribution System</h2>
+          <p className="text-xs text-slate-500 mt-1.5 uppercase tracking-wider font-medium">Enterprise Management Portal</p>
         </div>
 
         {error && (
-          <div className="mb-6 p-4 bg-red-950/50 border border-red-800/50 text-red-300 text-sm rounded-xl flex items-center gap-3 backdrop-blur-sm animate-shake">
-            <AlertCircle className="w-5 h-5 shrink-0 text-red-400" />
+          <div className="mb-6 p-4 bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl flex items-center gap-3 animate-shake">
+            <AlertCircle className="w-5 h-5 shrink-0 text-red-500" />
             <span>{error}</span>
           </div>
         )}
 
         <form onSubmit={handleLogin} className="space-y-5">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Email Address</label>
+            <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">Email Address</label>
             <div className="relative">
               <Mail className="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400" />
               <input
@@ -67,13 +64,13 @@ export default function Login({ onLoginSuccess }) {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@company.com"
                 required
-                className="w-full pl-11 pr-4 py-3 bg-slate-950/50 border border-slate-800 rounded-xl text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Password</label>
+            <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">Password</label>
             <div className="relative">
               <Lock className="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400" />
               <input
@@ -82,7 +79,7 @@ export default function Login({ onLoginSuccess }) {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 required
-                className="w-full pl-11 pr-4 py-3 bg-slate-950/50 border border-slate-800 rounded-xl text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
               />
             </div>
           </div>
@@ -97,7 +94,7 @@ export default function Login({ onLoginSuccess }) {
           </button>
         </form>
 
-        <div className="mt-8 pt-6 border-t border-slate-800/60 text-center flex items-center justify-center gap-2 text-xs text-slate-500">
+        <div className="mt-8 pt-6 border-t border-slate-200 text-center flex items-center justify-center gap-2 text-xs text-slate-500">
           <ShieldCheck className="w-4 h-4 text-blue-500" />
           <span>Secure Role-Based Authentication</span>
         </div>

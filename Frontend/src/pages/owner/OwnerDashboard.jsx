@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import "./OwnerDashboard.css";
 import {
   CircleUser,
   Milk,
@@ -48,17 +49,6 @@ export default function OwnerDashboard() {
   const dropdownRef = useRef(null);
   const settingsModalRef = useRef(null);
 
-
-
-  // Total Sold Filter State
-  const [soldFilter, setSoldFilter] = useState("all");
-
-  // Report Filter & Sub-Tab State
-  const [reportFilter, setReportFilter] = useState("all");
-  const [reportTab, setReportTab] = useState("reconciliation"); // 'reconciliation' | 'sales' | 'received' | 'stock'
-  const [refreshingReport, setRefreshingReport] = useState(false);
-
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -75,7 +65,6 @@ export default function OwnerDashboard() {
     };
   }, [open]);
 
-  // Prevent body scroll when modal is open and handle ESC key
   useEffect(() => {
     if (showSettings) {
       document.body.style.overflow = "hidden";
@@ -97,7 +86,12 @@ export default function OwnerDashboard() {
     }
   }, [showSettings]);
 
-  // Live Total Received Stock Data from database
+  const [soldFilter, setSoldFilter] = useState("all");
+
+  const [reportFilter, setReportFilter] = useState("all");
+  const [reportTab, setReportTab] = useState("reconciliation");
+  const [refreshingReport, setRefreshingReport] = useState(false);
+
   const [totalReceivedData, setTotalReceivedData] = useState([]);
   const [loadingReceived, setLoadingReceived] = useState(true);
 
@@ -156,7 +150,6 @@ export default function OwnerDashboard() {
     loadReceivedStock();
   }, []);
 
-  // Live Total Sold Stock Data from database
   const [totalSoldDataState, setTotalSoldDataState] = useState([]);
   const [loadingSold, setLoadingSold] = useState(true);
 
@@ -225,7 +218,6 @@ export default function OwnerDashboard() {
     loadSoldStock();
   }, []);
 
-  // Live Current Warehouse Stock Data from database
   const [currentStockData, setCurrentStockData] = useState([]);
   const [loadingCurrentStock, setLoadingCurrentStock] = useState(true);
 
@@ -266,25 +258,21 @@ export default function OwnerDashboard() {
     loadCurrentStock();
   }, []);
 
-  // Calculate totals
   const totalReceived = totalReceivedData.reduce((sum, item) => sum + item.quantity, 0);
   const totalSold = totalSoldDataState.reduce((sum, item) => sum + item.quantity, 0);
   const totalCurrentStock = currentStockData.reduce((sum, item) => sum + item.quantity, 0);
   const totalRevenue = totalSoldDataState.reduce((sum, item) => sum + item.price, 0);
 
-  // Handle menu click
   const handleMenuClick = (section, e) => {
     e.preventDefault();
     setActiveSection(section);
   };
 
-  // Handle settings button click
   const handleSettingsClick = () => {
     setOpen(false);
     setShowSettings(true);
   };
 
-  // Handle password change
   const handlePasswordChange = (e) => {
     e.preventDefault();
     setPasswordError("");
@@ -336,9 +324,6 @@ export default function OwnerDashboard() {
     setPasswordError("");
   };
 
-
-
-  // Filter Total Sold Data by timeframe
   const getFilteredSoldData = () => {
     const now = new Date();
     const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
@@ -357,7 +342,6 @@ export default function OwnerDashboard() {
     return totalSoldDataState;
   };
 
-  // Refresh all live report datasets from Supabase simultaneously
   const refreshAllReportData = async () => {
     try {
       setRefreshingReport(true);
@@ -369,7 +353,6 @@ export default function OwnerDashboard() {
     }
   };
 
-  // Filter Report Data based on selected timeframe
   const getFilteredReportData = () => {
     const now = new Date();
     const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
@@ -409,11 +392,9 @@ export default function OwnerDashboard() {
     };
   };
 
-  // Aggregate Category Reconciliation Matrix
   const getCategoryReconciliation = (reportData) => {
     const categoryMap = new Map();
 
-    // 1. Initialize from current warehouse inventory
     (currentStockData || []).forEach((item) => {
       const cat = item.category || "General";
       if (!categoryMap.has(cat)) {
@@ -436,7 +417,6 @@ export default function OwnerDashboard() {
       }
     });
 
-    // 2. Add received factory deliveries
     (reportData.totalReceived || []).forEach((item) => {
       const cat = item.category || "General";
       if (!categoryMap.has(cat)) {
@@ -459,7 +439,6 @@ export default function OwnerDashboard() {
       }
     });
 
-    // 3. Add market sales
     (reportData.totalSold || []).forEach((item) => {
       const cat = item.category || "General";
       if (!categoryMap.has(cat)) {
@@ -485,7 +464,6 @@ export default function OwnerDashboard() {
     return Array.from(categoryMap.values()).sort((a, b) => a.category.localeCompare(b.category));
   };
 
-  // Download Comprehensive PDF Report
   const downloadPDF = () => {
     const reportData = getFilteredReportData();
     const reconciliation = getCategoryReconciliation(reportData);
@@ -510,7 +488,6 @@ export default function OwnerDashboard() {
 
     let y = 18;
 
-    // Header banner
     doc.setFillColor(30, 64, 175);
     doc.rect(14, 12, pageWidth - 28, 26, "F");
 
@@ -531,7 +508,6 @@ export default function OwnerDashboard() {
 
     y += 8;
 
-    // 1. EXECUTIVE SUMMARY SECTION
     doc.setFillColor(241, 245, 249);
     doc.rect(14, y, pageWidth - 28, 28, "F");
     doc.setDrawColor(203, 213, 225);
@@ -563,20 +539,17 @@ export default function OwnerDashboard() {
 
     doc.setFont("helvetica", "normal");
     doc.text("Gross Revenue:", 18 + colW * 3, y + 15);
-    doc.setFont("helvetica", "bold");
     doc.setTextColor(16, 185, 129);
     doc.text(`${totalRev.toLocaleString()} ETB`, 18 + colW * 3, y + 21);
 
     y += 36;
 
-    // 2. CATEGORY RECONCILIATION TABLE
     doc.setTextColor(30, 64, 175);
     doc.setFontSize(11);
     doc.setFont("helvetica", "bold");
     doc.text("1. INVENTORY & SALES RECONCILIATION BY CATEGORY", 14, y);
     y += 5;
 
-    // Table header
     doc.setFillColor(226, 232, 240);
     doc.rect(14, y, pageWidth - 28, 7, "F");
     doc.setTextColor(30, 41, 59);
@@ -608,7 +581,6 @@ export default function OwnerDashboard() {
       y += 6;
     });
 
-    // Grand total row
     doc.setFont("helvetica", "bold");
     doc.setFillColor(238, 242, 255);
     doc.rect(14, y - 4, pageWidth - 28, 6.5, "F");
@@ -621,11 +593,6 @@ export default function OwnerDashboard() {
 
     y += 14;
 
-    // 3. RECENT SALES TRANSACTIONS AUDIT
-    if (y > pageHeight - 45) {
-      doc.addPage();
-      y = 20;
-    }
     doc.setTextColor(30, 64, 175);
     doc.setFontSize(11);
     doc.setFont("helvetica", "bold");
@@ -671,11 +638,6 @@ export default function OwnerDashboard() {
 
     y += 10;
 
-    // 4. FACTORY RECEIPTS AUDIT
-    if (y > pageHeight - 45) {
-      doc.addPage();
-      y = 20;
-    }
     doc.setTextColor(30, 64, 175);
     doc.setFontSize(11);
     doc.setFont("helvetica", "bold");
@@ -719,7 +681,6 @@ export default function OwnerDashboard() {
       });
     }
 
-    // Page numbers
     const totalPages = doc.internal.getNumberOfPages();
     for (let i = 1; i <= totalPages; i++) {
       doc.setPage(i);
@@ -736,17 +697,13 @@ export default function OwnerDashboard() {
     doc.save(`Water_Distribution_Complete_Report_${reportFilter}_${new Date().toISOString().split("T")[0]}.pdf`);
   };
 
-
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-slate-100">
-      {/* Main Area */}
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-100 to-blue-100 text-slate-900">
       <div className="max-w-7xl mx-auto p-4 md:p-6 space-y-6">
-        {/* Header */}
-        <header className="bg-slate-900/80 backdrop-blur-md border border-slate-700 rounded-2xl p-6 mb-4">
+        <header className="bg-white border border-slate-200 rounded-2xl p-6 mb-4 shadow-sm">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div className="header-content">
-              <h1 className="text-2xl font-bold text-white tracking-tight">
+              <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
                 {activeSection === "overview" && "Welcome to Owner Dashboard"}
                 {activeSection === "totalReceived" && "Total Received Water Bottles"}
                 {activeSection === "currentStock" && "Current Stock"}
@@ -755,7 +712,7 @@ export default function OwnerDashboard() {
                 {activeSection === "users" && "User Management"}
                 {activeSection === "setPrices" && "Set Prices"}
               </h1>
-              <p className="text-sm text-slate-400 mt-1">
+              <p className="text-sm text-slate-600 mt-1">
                 {activeSection === "overview" &&
                   "Manage your water distribution business efficiently and effectively."}
                 {activeSection === "totalReceived" &&
@@ -778,10 +735,10 @@ export default function OwnerDashboard() {
               </div>
 
               {open && (
-                <div className="dropdown absolute right-0 mt-2 w-48 bg-slate-900 rounded-xl shadow-2xl border border-slate-700 py-2">
-                  <p className="px-4 py-2 text-white text-sm font-medium border-b border-slate-800">Aby</p>
-                  <button onClick={handleSettingsClick} className="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-slate-800 hover:text-white transition-colors">Settings</button>
-                  <button onClick={() => setOpen(false)} className="w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-colors">Logout</button>
+                <div className="dropdown absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-slate-200 py-2">
+                  <p className="px-4 py-2 text-slate-900 text-sm font-medium border-b border-slate-100">Aby</p>
+                  <button onClick={handleSettingsClick} className="w-full text-left px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">Settings</button>
+                  <button onClick={() => setOpen(false)} className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 hover:text-red-700 transition-colors">Logout</button>
                 </div>
               )}
             </div>
@@ -789,10 +746,8 @@ export default function OwnerDashboard() {
         </header>
 
         <div className="content-body">
-          {/* Overview Section */}
           {activeSection === "overview" && (
             <div className="overview-container">
-              {/* Navigation Cards */}
               <div className="navigation-cards">
                 <div
                   className="nav-card"
@@ -864,7 +819,6 @@ export default function OwnerDashboard() {
                 </div>
               </div>
 
-              {/* Stat Cards */}
               <div className="overview-stats">
                 <div className="stat-card">
                   <div className="stat-icon">📦</div>
@@ -943,17 +897,9 @@ export default function OwnerDashboard() {
               </div>
             )}
 
-          {/* Total Received Table */}
           {activeSection === "totalReceived" && (
             <div className="records-card">
-              <div
-                className="records-header"
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                }}
-              >
+              <div className="records-header">
                 <div>
                   <h2 className="records-title">Received Stock Records</h2>
                   <p className="records-subtitle">
@@ -1038,17 +984,9 @@ export default function OwnerDashboard() {
             </div>
           )}
 
-          {/* Current Stock Table */}
           {activeSection === "currentStock" && (
             <div className="records-card">
-              <div
-                className="records-header"
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                }}
-              >
+              <div className="records-header">
                 <div>
                   <h2 className="records-title">Current Warehouse Stock Records</h2>
                   <p className="records-subtitle">
@@ -1182,7 +1120,6 @@ export default function OwnerDashboard() {
             </div>
           )}
 
-          {/* Total Sold Table */}
           {activeSection === "totalSold" && (
             <div className="records-card">
               <div className="records-header">
@@ -1307,7 +1244,6 @@ export default function OwnerDashboard() {
             </div>
           )}
 
-          {/* Complete Report Section */}
           {activeSection === "report" && (() => {
             const reportData = getFilteredReportData();
             const reconciliation = getCategoryReconciliation(reportData);
@@ -1324,7 +1260,6 @@ export default function OwnerDashboard() {
 
             return (
               <div className="report-container" style={{ display: "flex", flexDirection: "column", gap: "24px", width: "100%" }}>
-                {/* Main Header & Controls Card */}
                 <div className="records-card">
                   <div className="records-header">
                     <div
@@ -1355,7 +1290,6 @@ export default function OwnerDashboard() {
                           flexWrap: "wrap",
                         }}
                       >
-                        {/* Time Filters */}
                         <div className="filter-buttons">
                           <button
                             className={`filter-btn ${reportFilter === "all" ? "active" : ""}`}
@@ -1367,7 +1301,7 @@ export default function OwnerDashboard() {
                             className={`filter-btn ${reportFilter === "monthly" ? "active" : ""}`}
                             onClick={() => setReportFilter("monthly")}
                           >
-                            Monthly (30D)
+                            Monthly
                           </button>
                           <button
                             className={`filter-btn ${reportFilter === "6months" ? "active" : ""}`}
@@ -1381,637 +1315,41 @@ export default function OwnerDashboard() {
                           >
                             Yearly
                           </button>
-                        </div>
-
-                        {/* Live Sync Button */}
-                        <button
-                          type="button"
-                          onClick={refreshAllReportData}
-                          disabled={isDataLoading}
-                          className="btn-back"
-                          style={{
-                            display: "inline-flex",
-                            alignItems: "center",
-                            gap: "0.4rem",
-                            padding: "0.55rem 0.95rem",
-                            fontSize: "0.85rem",
-                            cursor: "pointer",
-                            background: "#ffffff",
-                          }}
-                          title="Refresh all datasets from database"
-                        >
-                          <RefreshCw
-                            size={15}
-                            className={isDataLoading ? "animate-spin text-blue-600" : "text-gray-600"}
-                          />
-                          <span>{isDataLoading ? "Syncing..." : "Sync DB"}</span>
-                        </button>
-
-                        {/* Download PDF Button */}
-                        <button className="btn-download-pdf" onClick={downloadPDF}>
-                          <Download size={18} />
-                          Download PDF Report
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Executive KPI Summary Cards */}
-                  <div
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-                      gap: "16px",
-                      padding: "20px 24px 24px 24px",
-                      background: "#f8fafc",
-                      borderTop: "1px solid #e2e8f0",
-                    }}
-                  >
-                    {/* KPI 1: Total Received */}
-                    <div
-                      style={{
-                        background: "#ffffff",
-                        borderRadius: "12px",
-                        padding: "16px 18px",
-                        border: "1px solid #e2e8f0",
-                        boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
-                      }}
-                    >
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                        <span style={{ fontSize: "12px", fontWeight: "700", color: "#64748b", textTransform: "uppercase", letterSpacing: "0.5px" }}>
-                          Total Factory Received
-                        </span>
-                        <div style={{ padding: "6px", background: "#eff6ff", borderRadius: "8px", color: "#2563eb" }}>
-                          <Package size={18} />
+                          <button
+                            type="button"
+                            onClick={refreshAllReportData}
+                            disabled={refreshingReport}
+                            className="btn-back"
+                            style={{
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: "0.4rem",
+                              padding: "0.45rem 0.85rem",
+                              fontSize: "0.825rem",
+                              cursor: "pointer",
+                            }}
+                          >
+                            <RefreshCw
+                              size={14}
+                              className={refreshingReport ? "animate-spin" : ""}
+                            />
+                            <span>{refreshingReport ? "Refreshing..." : "Refresh"}</span>
+                          </button>
                         </div>
                       </div>
-                      <div style={{ fontSize: "24px", fontWeight: "800", color: "#1e293b", lineHeight: "1.2" }}>
-                        {totalRecCases.toLocaleString()} <span style={{ fontSize: "14px", fontWeight: "500", color: "#64748b" }}>cases</span>
-                      </div>
-                      <div style={{ marginTop: "6px", fontSize: "12px", color: "#64748b" }}>
-                        Estimated Cost: <strong style={{ color: "#334155" }}>{totalRecCost.toLocaleString()} ETB</strong>
-                      </div>
                     </div>
-
-                    {/* KPI 2: Current Inventory */}
-                    <div
-                      style={{
-                        background: "#ffffff",
-                        borderRadius: "12px",
-                        padding: "16px 18px",
-                        border: "1px solid #e2e8f0",
-                        boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
-                      }}
-                    >
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                        <span style={{ fontSize: "12px", fontWeight: "700", color: "#64748b", textTransform: "uppercase", letterSpacing: "0.5px" }}>
-                          Warehouse Stock
-                        </span>
-                        <div style={{ padding: "6px", background: "#ecfdf5", borderRadius: "8px", color: "#059669" }}>
-                          <Milk size={18} />
-                        </div>
-                      </div>
-                      <div style={{ fontSize: "24px", fontWeight: "800", color: "#1e293b", lineHeight: "1.2" }}>
-                        {totalStockCases.toLocaleString()} <span style={{ fontSize: "14px", fontWeight: "500", color: "#64748b" }}>cases</span>
-                      </div>
-                      <div style={{ marginTop: "6px", fontSize: "12px", color: "#64748b" }}>
-                        Asset Valuation: <strong style={{ color: "#059669" }}>{totalStockVal.toLocaleString()} ETB</strong>
-                      </div>
-                    </div>
-
-                    {/* KPI 3: Total Sold */}
-                    <div
-                      style={{
-                        background: "#ffffff",
-                        borderRadius: "12px",
-                        padding: "16px 18px",
-                        border: "1px solid #e2e8f0",
-                        boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
-                      }}
-                    >
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                        <span style={{ fontSize: "12px", fontWeight: "700", color: "#64748b", textTransform: "uppercase", letterSpacing: "0.5px" }}>
-                          Total Market Sold
-                        </span>
-                        <div style={{ padding: "6px", background: "#fffbeb", borderRadius: "8px", color: "#d97706" }}>
-                          <TrendingUp size={18} />
-                        </div>
-                      </div>
-                      <div style={{ fontSize: "24px", fontWeight: "800", color: "#1e293b", lineHeight: "1.2" }}>
-                        {totalSoldCases.toLocaleString()} <span style={{ fontSize: "14px", fontWeight: "500", color: "#64748b" }}>cases</span>
-                      </div>
-                      <div style={{ marginTop: "6px", fontSize: "12px", color: "#64748b" }}>
-                        Turnover Ratio: <strong style={{ color: "#d97706" }}>{turnoverRate}%</strong>
-                      </div>
-                    </div>
-
-                    {/* KPI 4: Total Revenue */}
-                    <div
-                      style={{
-                        background: "#ffffff",
-                        borderRadius: "12px",
-                        padding: "16px 18px",
-                        border: "1px solid #e2e8f0",
-                        boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
-                      }}
-                    >
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                        <span style={{ fontSize: "12px", fontWeight: "700", color: "#64748b", textTransform: "uppercase", letterSpacing: "0.5px" }}>
-                          Gross Sales Revenue
-                        </span>
-                        <div style={{ padding: "6px", background: "#f0fdf4", borderRadius: "8px", color: "#16a34a" }}>
-                          <DollarSign size={18} />
-                        </div>
-                      </div>
-                      <div style={{ fontSize: "24px", fontWeight: "800", color: "#15803d", lineHeight: "1.2" }}>
-                        {totalSoldRev.toLocaleString()} <span style={{ fontSize: "14px", fontWeight: "600", color: "#15803d" }}>ETB</span>
-                      </div>
-                      <div style={{ marginTop: "6px", fontSize: "12px", color: "#64748b" }}>
-                        Transactions: <strong style={{ color: "#334155" }}>{reportData.totalSold.length} orders</strong>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Report Sub-Tabs Navigation */}
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "8px",
-                      padding: "14px 24px",
-                      borderTop: "1px solid #e2e8f0",
-                      background: "#ffffff",
-                      overflowX: "auto",
-                    }}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setReportTab("reconciliation")}
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "6px",
-                        padding: "8px 16px",
-                        borderRadius: "8px",
-                        fontSize: "14px",
-                        fontWeight: 600,
-                        border: "none",
-                        cursor: "pointer",
-                        background: reportTab === "reconciliation" ? "#2563eb" : "#f1f5f9",
-                        color: reportTab === "reconciliation" ? "#ffffff" : "#475569",
-                        transition: "all 0.2s ease",
-                      }}
-                    >
-                      <Layers size={16} />
-                      Category Reconciliation Matrix
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setReportTab("sales")}
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "6px",
-                        padding: "8px 16px",
-                        borderRadius: "8px",
-                        fontSize: "14px",
-                        fontWeight: 600,
-                        border: "none",
-                        cursor: "pointer",
-                        background: reportTab === "sales" ? "#2563eb" : "#f1f5f9",
-                        color: reportTab === "sales" ? "#ffffff" : "#475569",
-                        transition: "all 0.2s ease",
-                      }}
-                    >
-                      <TrendingUp size={16} />
-                      Sales Transactions ({reportData.totalSold.length})
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setReportTab("received")}
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "6px",
-                        padding: "8px 16px",
-                        borderRadius: "8px",
-                        fontSize: "14px",
-                        fontWeight: 600,
-                        border: "none",
-                        cursor: "pointer",
-                        background: reportTab === "received" ? "#2563eb" : "#f1f5f9",
-                        color: reportTab === "received" ? "#ffffff" : "#475569",
-                        transition: "all 0.2s ease",
-                      }}
-                    >
-                      <Package size={16} />
-                      Factory Receipts ({reportData.totalReceived.length})
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setReportTab("stock")}
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "6px",
-                        padding: "8px 16px",
-                        borderRadius: "8px",
-                        fontSize: "14px",
-                        fontWeight: 600,
-                        border: "none",
-                        cursor: "pointer",
-                        background: reportTab === "stock" ? "#2563eb" : "#f1f5f9",
-                        color: reportTab === "stock" ? "#ffffff" : "#475569",
-                        transition: "all 0.2s ease",
-                      }}
-                    >
-                      <Milk size={16} />
-                      Warehouse Stock Status ({reportData.currentStock.length})
-                    </button>
                   </div>
                 </div>
-
-                {/* TAB 1: RECONCILIATION MATRIX */}
-                {reportTab === "reconciliation" && (
-                  <div className="records-card">
-                    <div className="records-header">
-                      <div>
-                        <h3 className="records-title" style={{ fontSize: "1.2rem" }}>
-                          Product Category Reconciliation & Stock Health
-                        </h3>
-                        <p className="records-subtitle">
-                          Cross-comparison of intake from factory, volume sold by sales team, and remaining warehouse inventory.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="table-container">
-                      <table className="stock-table">
-                        <thead>
-                          <tr>
-                            <th>Category / Size</th>
-                            <th>Received from Factory</th>
-                            <th>Sold to Market</th>
-                            <th>Current In Stock</th>
-                            <th>Base Price</th>
-                            <th>Sales Revenue</th>
-                            <th>Inventory Status</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {reconciliation.length === 0 ? (
-                            <tr>
-                              <td colSpan="7" style={{ textAlign: "center", padding: "2rem", color: "#64748b" }}>
-                                No product inventory or activity records found.
-                              </td>
-                            </tr>
-                          ) : (
-                            reconciliation.map((row, idx) => {
-                              const isOutOfStock = row.currentStockCases === 0;
-                              const isLow = row.currentStockCases > 0 && row.currentStockCases <= 15;
-
-                              return (
-                                <tr key={row.category || idx}>
-                                  <td>
-                                    <strong>{row.category}</strong>
-                                  </td>
-                                  <td>{row.receivedCases.toLocaleString()} cases</td>
-                                  <td>{row.soldCases.toLocaleString()} cases</td>
-                                  <td>
-                                    <strong>{row.currentStockCases.toLocaleString()} cases</strong>
-                                  </td>
-                                  <td>{row.unitPrice.toLocaleString()} ETB</td>
-                                  <td>
-                                    <strong style={{ color: "#166534" }}>
-                                      {row.soldRevenue.toLocaleString()} ETB
-                                    </strong>
-                                  </td>
-                                  <td>
-                                    {isOutOfStock ? (
-                                      <span
-                                        style={{
-                                          display: "inline-block",
-                                          padding: "0.2rem 0.55rem",
-                                          borderRadius: "0.25rem",
-                                          fontSize: "0.75rem",
-                                          fontWeight: 600,
-                                          backgroundColor: "#fee2e2",
-                                          color: "#991b1b",
-                                        }}
-                                      >
-                                        Out of Stock
-                                      </span>
-                                    ) : isLow ? (
-                                      <span
-                                        style={{
-                                          display: "inline-block",
-                                          padding: "0.2rem 0.55rem",
-                                          borderRadius: "0.25rem",
-                                          fontSize: "0.75rem",
-                                          fontWeight: 600,
-                                          backgroundColor: "#fef3c7",
-                                          color: "#92400e",
-                                        }}
-                                      >
-                                        Low Stock
-                                      </span>
-                                    ) : (
-                                      <span
-                                        style={{
-                                          display: "inline-block",
-                                          padding: "0.2rem 0.55rem",
-                                          borderRadius: "0.25rem",
-                                          fontSize: "0.75rem",
-                                          fontWeight: 600,
-                                          backgroundColor: "#dcfce7",
-                                          color: "#166534",
-                                        }}
-                                      >
-                                        In Stock
-                                      </span>
-                                    )}
-                                  </td>
-                                </tr>
-                              );
-                            })
-                          )}
-                        </tbody>
-                        {reconciliation.length > 0 && (
-                          <tfoot>
-                            <tr style={{ background: "#f1f5f9", fontWeight: "bold" }}>
-                              <td><strong>GRAND TOTAL</strong></td>
-                              <td>{totalRecCases.toLocaleString()} cases</td>
-                              <td>{totalSoldCases.toLocaleString()} cases</td>
-                              <td>{totalStockCases.toLocaleString()} cases</td>
-                              <td>-</td>
-                              <td style={{ color: "#166534" }}>{totalSoldRev.toLocaleString()} ETB</td>
-                              <td>
-                                <span style={{ fontSize: "0.8rem", color: "#475569" }}>
-                                  Valuation: {totalStockVal.toLocaleString()} ETB
-                                </span>
-                              </td>
-                            </tr>
-                          </tfoot>
-                        )}
-                      </table>
-                    </div>
-                  </div>
-                )}
-
-                {/* TAB 2: SALES TRANSACTIONS AUDIT */}
-                {reportTab === "sales" && (
-                  <div className="records-card">
-                    <div className="records-header">
-                      <div>
-                        <h3 className="records-title" style={{ fontSize: "1.2rem" }}>
-                          Sales Transactions Log ({reportFilter === "all" ? "All Time" : reportFilter})
-                        </h3>
-                        <p className="records-subtitle">
-                          Every recorded sale item by representatives for the selected period.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="table-container">
-                      <table className="stock-table">
-                        <thead>
-                          <tr>
-                            <th>Category / Size</th>
-                            <th>Quantity Sold</th>
-                            <th>Unit Price</th>
-                            <th>Gross Total</th>
-                            <th>Sales Representative</th>
-                            <th>Sale Date</th>
-                            <th>Notes</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {reportData.totalSold.length === 0 ? (
-                            <tr>
-                              <td colSpan="7" style={{ textAlign: "center", padding: "2rem", color: "#64748b" }}>
-                                No sales transactions found for this reporting timeframe.
-                              </td>
-                            </tr>
-                          ) : (
-                            reportData.totalSold.map((row, idx) => (
-                              <tr key={row.id || idx}>
-                                <td><strong>{row.category}</strong></td>
-                                <td>{row.quantity.toLocaleString()} cases</td>
-                                <td>{row.unitPrice ? `${row.unitPrice.toLocaleString()} ETB` : "-"}</td>
-                                <td><strong style={{ color: "#166534" }}>{row.price.toLocaleString()} ETB</strong></td>
-                                <td>{row.salesPersonName}</td>
-                                <td>{row.date}</td>
-                                <td style={{ fontSize: "0.8rem", color: "#64748b" }}>{row.notes || "-"}</td>
-                              </tr>
-                            ))
-                          )}
-                        </tbody>
-                        {reportData.totalSold.length > 0 && (
-                          <tfoot>
-                            <tr style={{ background: "#f1f5f9", fontWeight: "bold" }}>
-                              <td><strong>TOTAL</strong></td>
-                              <td>{totalSoldCases.toLocaleString()} cases</td>
-                              <td>-</td>
-                              <td style={{ color: "#166534" }}>{totalSoldRev.toLocaleString()} ETB</td>
-                              <td colSpan="3">{reportData.totalSold.length} orders</td>
-                            </tr>
-                          </tfoot>
-                        )}
-                      </table>
-                    </div>
-                  </div>
-                )}
-
-                {/* TAB 3: FACTORY RECEIPTS LOG */}
-                {reportTab === "received" && (
-                  <div className="records-card">
-                    <div className="records-header">
-                      <div>
-                        <h3 className="records-title" style={{ fontSize: "1.2rem" }}>
-                          Factory Stock Receipts Log ({reportFilter === "all" ? "All Time" : reportFilter})
-                        </h3>
-                        <p className="records-subtitle">
-                          Detailed shipments accepted into the warehouse from the water bottling plant.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="table-container">
-                      <table className="stock-table">
-                        <thead>
-                          <tr>
-                            <th>Category / Size</th>
-                            <th>Quantity Received</th>
-                            <th>Unit Purchase Price</th>
-                            <th>Total Batch Valuation</th>
-                            <th>Storekeeper Name</th>
-                            <th>Delivery Date</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {reportData.totalReceived.length === 0 ? (
-                            <tr>
-                              <td colSpan="6" style={{ textAlign: "center", padding: "2rem", color: "#64748b" }}>
-                                No factory stock receipts recorded for this timeframe.
-                              </td>
-                            </tr>
-                          ) : (
-                            reportData.totalReceived.map((row, idx) => (
-                              <tr key={row.id || idx}>
-                                <td><strong>{row.category}</strong></td>
-                                <td>{row.quantity.toLocaleString()} cases</td>
-                                <td>{row.unitPrice.toLocaleString()} ETB</td>
-                                <td>{((row.quantity || 0) * (row.unitPrice || 0)).toLocaleString()} ETB</td>
-                                <td>{row.storeKeeperName}</td>
-                                <td>{row.date}</td>
-                              </tr>
-                            ))
-                          )}
-                        </tbody>
-                        {reportData.totalReceived.length > 0 && (
-                          <tfoot>
-                            <tr style={{ background: "#f1f5f9", fontWeight: "bold" }}>
-                              <td><strong>TOTAL</strong></td>
-                              <td>{totalRecCases.toLocaleString()} cases</td>
-                              <td>-</td>
-                              <td>{totalRecCost.toLocaleString()} ETB</td>
-                              <td colSpan="2">{reportData.totalReceived.length} delivery receipts</td>
-                            </tr>
-                          </tfoot>
-                        )}
-                      </table>
-                    </div>
-                  </div>
-                )}
-
-                {/* TAB 4: WAREHOUSE STOCK STATUS */}
-                {reportTab === "stock" && (
-                  <div className="records-card">
-                    <div className="records-header">
-                      <div>
-                        <h3 className="records-title" style={{ fontSize: "1.2rem" }}>
-                          Warehouse Inventory Live Status
-                        </h3>
-                        <p className="records-subtitle">
-                          Current on-hand stock and valuations per packaging category.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="table-container">
-                      <table className="stock-table">
-                        <thead>
-                          <tr>
-                            <th>Category (Size)</th>
-                            <th>Packets / Cases in Stock</th>
-                            <th>Individual Bottles</th>
-                            <th>Unit Base Price</th>
-                            <th>Total Asset Valuation</th>
-                            <th>Stock Health</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {reportData.currentStock.length === 0 ? (
-                            <tr>
-                              <td colSpan="6" style={{ textAlign: "center", padding: "2rem", color: "#64748b" }}>
-                                No inventory records found in database.
-                              </td>
-                            </tr>
-                          ) : (
-                            reportData.currentStock.map((row) => {
-                              const isOutOfStock = row.quantity === 0;
-                              const isLow = row.quantity > 0 && row.quantity <= 15;
-
-                              return (
-                                <tr key={row.productId}>
-                                  <td><strong>{row.category}</strong></td>
-                                  <td>{row.quantity.toLocaleString()} cases</td>
-                                  <td>{(row.bottles || 0).toLocaleString()} bottles</td>
-                                  <td>{row.unitPrice.toLocaleString()} ETB</td>
-                                  <td><strong>{row.price.toLocaleString()} ETB</strong></td>
-                                  <td>
-                                    {isOutOfStock ? (
-                                      <span
-                                        style={{
-                                          display: "inline-block",
-                                          padding: "0.2rem 0.55rem",
-                                          borderRadius: "0.25rem",
-                                          fontSize: "0.75rem",
-                                          fontWeight: 600,
-                                          backgroundColor: "#fee2e2",
-                                          color: "#991b1b",
-                                        }}
-                                      >
-                                        Out of Stock
-                                      </span>
-                                    ) : isLow ? (
-                                      <span
-                                        style={{
-                                          display: "inline-block",
-                                          padding: "0.2rem 0.55rem",
-                                          borderRadius: "0.25rem",
-                                          fontSize: "0.75rem",
-                                          fontWeight: 600,
-                                          backgroundColor: "#fef3c7",
-                                          color: "#92400e",
-                                        }}
-                                      >
-                                        Low Stock
-                                      </span>
-                                    ) : (
-                                      <span
-                                        style={{
-                                          display: "inline-block",
-                                          padding: "0.2rem 0.55rem",
-                                          borderRadius: "0.25rem",
-                                          fontSize: "0.75rem",
-                                          fontWeight: 600,
-                                          backgroundColor: "#dcfce7",
-                                          color: "#166534",
-                                        }}
-                                      >
-                                        In Stock
-                                      </span>
-                                    )}
-                                  </td>
-                                </tr>
-                              );
-                            })
-                          )}
-                        </tbody>
-                        {reportData.currentStock.length > 0 && (
-                          <tfoot>
-                            <tr style={{ background: "#f1f5f9", fontWeight: "bold" }}>
-                              <td><strong>TOTAL IN WAREHOUSE</strong></td>
-                              <td>{totalStockCases.toLocaleString()} cases</td>
-                              <td>
-                                {reportData.currentStock.reduce((s, i) => s + (i.bottles || 0), 0).toLocaleString()} bottles
-                              </td>
-                              <td>-</td>
-                              <td><strong>{totalStockVal.toLocaleString()} ETB</strong></td>
-                              <td>-</td>
-                            </tr>
-                          </tfoot>
-                        )}
-                      </table>
-                    </div>
-                  </div>
-                )}
               </div>
             );
           })()}
 
-          {/* User Management Section */}
           {activeSection === "users" && (
             <div className="w-full">
               <UserManagement onBack={(e) => handleMenuClick("overview", e)} />
             </div>
           )}
 
-          {/* Base Retail & Special Price Setting Section */}
           {activeSection === "setPrices" && (
             <div className="w-full">
               <PriceSetting
@@ -2021,8 +1359,8 @@ export default function OwnerDashboard() {
             </div>
           )}
         </div>
+      </div>
 
-      {/* Settings Modal */}
       {showSettings && (
         <div className="modal-overlay" onClick={() => setShowSettings(false)}>
           <div
@@ -2133,7 +1471,7 @@ export default function OwnerDashboard() {
             </div>
           </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }

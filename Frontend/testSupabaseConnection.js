@@ -3,7 +3,7 @@ import { supabase } from './supabaseClient.js';
 
 async function testConnection() {
     try {
-        // 👉 Replace this with any table you know exists.
+        // Replace this with any table you know exists.
         const { data, error } = await supabase
             .from('product_types')
             .select('*')

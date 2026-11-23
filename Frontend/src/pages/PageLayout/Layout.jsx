@@ -5,7 +5,7 @@ import logo from '../../assets/download.png';
 
 const Layout = ({ user, onLogout }) => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-slate-100 overflow-x-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-100 to-blue-100 text-slate-900 overflow-x-hidden">
       <Navbar
         appName="Water Distribution"
         logoSrc={logo}

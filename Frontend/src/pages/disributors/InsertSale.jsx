@@ -5,12 +5,11 @@ import { fetchActiveSalesReps, fetchAssignedStock, recordSale } from "../../api/
 export default function InsertSale() {
   const [reps, setReps] = useState([]);
   const [repId, setRepId] = useState("");
-  const [stock, setStock] = useState(null); // result of fetchAssignedStock
-  const [quantities, setQuantities] = useState({}); // {productId: number}
+  const [stock, setStock] = useState(null);
+  const [quantities, setQuantities] = useState({});
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState({ type: "", text: "" });
 
-  // Load reps + initial stock
   useEffect(() => {
     (async () => {
       try {
@@ -28,7 +27,6 @@ export default function InsertSale() {
     })();
   }, []);
 
-  // When rep changes, reload stock
   const handleRepChange = async (id) => {
     setRepId(id);
     setQuantities({});
@@ -70,7 +68,6 @@ export default function InsertSale() {
     try {
       await recordSale({ salesPersonId: repId, items });
       setMsg({ type: "success", text: "Sale recorded successfully." });
-      // Refresh stock view so on‑hand numbers shrink
       const refreshed = await fetchAssignedStock(repId);
       setStock(refreshed);
       setQuantities({});
@@ -83,19 +80,18 @@ export default function InsertSale() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-slate-100 max-w-4xl mx-auto space-y-6 p-4 sm:p-6 font-sans">
-      {/* Header & rep selector */}
-      <div className="bg-slate-900/80 backdrop-blur-md border border-slate-700 rounded-2xl p-6 shadow-lg flex items-center justify-between">
-        <h1 className="text-2xl font-bold flex items-center gap-2 text-white">
-          <Truck className="w-6 h-6 text-blue-400" />
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-100 to-blue-100 text-slate-900 max-w-4xl mx-auto space-y-6 p-4 sm:p-6 font-sans">
+      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-lg flex items-center justify-between">
+        <h1 className="text-2xl font-bold flex items-center gap-2 text-slate-900">
+          <Truck className="w-6 h-6 text-blue-600" />
           Record Daily Sale
         </h1>
         <div className="flex items-center gap-3">
-          <User className="w-4 h-4 text-slate-400" />
+          <User className="w-4 h-4 text-slate-500" />
           <select
             value={repId}
             onChange={(e) => handleRepChange(e.target.value)}
-            className="bg-slate-950/50 border border-slate-600 rounded-xl px-2 py-1 text-sm text-white focus:ring-2 focus:ring-blue-500 outline-none"
+            className="bg-white border border-slate-200 rounded-xl px-2 py-1 text-sm text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none"
           >
             {reps.map((r) => (
               <option key={r.id} value={r.id}>
@@ -106,7 +102,7 @@ export default function InsertSale() {
           <button
             onClick={() => handleRepChange(repId)}
             disabled={saving}
-            className="flex items-center gap-1 px-3 py-1.5 bg-slate-800 border border-slate-600 rounded-xl text-white hover:bg-slate-700 disabled:opacity-50 transition-colors"
+            className="flex items-center gap-1 px-3 py-1.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 disabled:opacity-50 transition-colors"
           >
             <RefreshCw className={`w-4 h-4 ${saving ? "animate-spin" : ""}`} />
             Refresh
@@ -114,27 +110,25 @@ export default function InsertSale() {
         </div>
       </div>
 
-      {/* Notification banner */}
       {msg.text && (
         <div
           className={`p-3 rounded-xl ${{
-            error: "bg-red-950/50 border border-red-800/50 text-red-300",
-            success: "bg-emerald-950/50 border border-emerald-800/50 text-emerald-300",
+            error: "bg-red-50 border border-red-200 text-red-700",
+            success: "bg-emerald-50 border border-emerald-200 text-emerald-700",
           }[msg.type]} flex items-center gap-2 border`}
         >
           {msg.type === "error" ? (
-            <AlertCircle className="w-5 h-5 text-red-400" />
+            <AlertCircle className="w-5 h-5 text-red-500" />
           ) : (
-            <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+            <CheckCircle2 className="w-5 h-5 text-emerald-500" />
           )}
           <span className="text-sm">{msg.text}</span>
         </div>
       )}
 
-      {/* Sale entry table */}
-      <div className="overflow-x-auto bg-slate-900/80 backdrop-blur-md rounded-2xl border border-slate-700 shadow-lg">
+      <div className="overflow-x-auto bg-white rounded-2xl border border-slate-200 shadow-lg">
         <table className="w-full text-left border-collapse">
-          <thead className="bg-slate-950/50 text-xs uppercase tracking-wider text-slate-500">
+          <thead className="bg-slate-50 text-xs uppercase tracking-wider text-slate-600">
             <tr>
               <th className="px-4 py-2">Bottle Size</th>
               <th className="px-4 py-2">Available Cases</th>
@@ -143,7 +137,7 @@ export default function InsertSale() {
               <th className="px-4 py-2">Subtotal (ETB)</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800 text-sm">
+          <tbody className="divide-y divide-slate-100 text-sm text-slate-700">
             {stock?.categories?.map((cat) => {
               const max = cat.onHandCases;
               const qty = quantities[cat.productId] || 0;
@@ -152,20 +146,20 @@ export default function InsertSale() {
               return (
                 <tr
                   key={cat.productId}
-                  className={`${disabled ? "bg-slate-950/30 text-slate-500" : "bg-slate-900/50"} hover:bg-slate-800/30 transition-colors`}
+                  className={`${disabled ? "bg-red-50 text-red-600" : ""} hover:bg-slate-50 transition-colors`}
                 >
                   <td className="px-4 py-2">
                     <div className="flex items-center gap-2">
-                      <span className="font-medium text-white">{cat.sizeName}</span>
+                      <span className="font-medium text-slate-900">{cat.sizeName}</span>
                       {cat.isSpecialRate && (
-                        <span className="px-1.5 py-0.5 bg-amber-900/20 text-amber-400 text-xs font-semibold rounded border border-amber-900/30">
+                        <span className="px-1.5 py-0.5 bg-amber-100 text-amber-700 text-xs font-semibold rounded border border-amber-200">
                           Special
                         </span>
                       )}
                     </div>
                   </td>
-                  <td className="px-4 py-2 text-white">{max.toLocaleString()} cases</td>
-                  <td className="px-4 py-2 text-white">{cat.ratePerPacket.toLocaleString()} ETB</td>
+                  <td className="px-4 py-2 text-slate-900">{max.toLocaleString()} cases</td>
+                  <td className="px-4 py-2 text-slate-900">{cat.ratePerPacket.toLocaleString()} ETB</td>
                   <td className="px-4 py-2">
                     <input
                       type="number"
@@ -174,19 +168,18 @@ export default function InsertSale() {
                       value={qty}
                       disabled={disabled}
                       onChange={(e) => updateQty(cat.productId, e.target.value)}
-                      className="w-20 border border-slate-600 rounded-xl px-2 py-1 text-sm text-white bg-slate-950/50 focus:ring-2 focus:ring-blue-500 outline-none"
+                      className="w-20 border border-slate-200 rounded-xl px-2 py-1 text-sm text-slate-900 bg-white focus:ring-2 focus:ring-blue-500 outline-none"
                     />
                   </td>
-                  <td className="px-4 py-2 font-semibold text-white">{subtotal.toLocaleString()} ETB</td>
+                  <td className="px-4 py-2 font-semibold text-slate-900">{subtotal.toLocaleString()} ETB</td>
                 </tr>
               );
             })}
-            {/* Grand total row */}
-            <tr className="bg-slate-950/50 font-bold text-right">
-              <td colSpan={4} className="px-4 py-2 text-white">
+            <tr className="bg-slate-50 font-bold text-right">
+              <td colSpan={4} className="px-4 py-2 text-slate-900">
                 Total
               </td>
-              <td className="px-4 py-2 text-emerald-400">
+              <td className="px-4 py-2 text-emerald-700">
                 {(totalAmount ?? 0).toLocaleString()} ETB
               </td>
             </tr>
@@ -194,12 +187,11 @@ export default function InsertSale() {
         </table>
       </div>
 
-      {/* Submit button */}
       <div className="flex justify-end">
         <button
           onClick={handleSubmit}
           disabled={saving}
-          className="inline-flex items-center gap-2 bg-emerald-600 text-white px-4 py-2 rounded-xl hover:bg-emerald-500 disabled:opacity-50 transition-colors shadow-lg shadow-emerald-600/25"
+          className="inline-flex items-center gap-2 bg-emerald-600 text-white px-4 py-2 rounded-xl hover:bg-emerald-700 disabled:opacity-50 transition-colors shadow-sm"
         >
           {saving && <RefreshCw className="w-4 h-4 animate-spin" />}
           Save Sale

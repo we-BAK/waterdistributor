@@ -197,7 +197,7 @@ export default function AssignedStock() {
       {stockData.rep && (
         <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-50 via-indigo-50 to-cyan-50 border border-blue-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center text-sm shadow-sm">
+            <div className="w-11 h-11 rounded-xl bg-blue-600 text-slate-900 font-bold flex items-center justify-center text-sm shadow-sm">
               {stockData.rep.name.slice(0, 2).toUpperCase()}
             </div>
             <div>
@@ -719,4 +719,5 @@ export default function AssignedStock() {
     </div>
   );
 }
+
 

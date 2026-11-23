@@ -274,7 +274,7 @@ export default function DistributeStock() {
   }, [currentStock]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-slate-100 w-full max-w-7xl mx-auto space-y-8 pb-16 font-sans">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-100 to-blue-100 text-slate-900 w-full max-w-7xl mx-auto space-y-8 pb-16 font-sans">
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-700 pb-5">
         <div>
@@ -282,11 +282,11 @@ export default function DistributeStock() {
             <span className="p-2 rounded-xl bg-blue-500/20 text-blue-400 border border-blue-500/30">
               <Truck className="w-6 h-6" />
             </span>
-            <h1 className="text-2xl font-bold tracking-tight text-white">
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
               Distribute Stock to Sales
             </h1>
           </div>
-          <p className="text-sm text-slate-400 mt-1">
+          <p className="text-sm text-slate-600 mt-1">
             Assign physical water bottle cases to sales representatives for daily distribution routes.
           </p>
         </div>
@@ -295,7 +295,7 @@ export default function DistributeStock() {
           <button
             onClick={() => loadAllData(true)}
             disabled={refreshing}
-            className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-300 bg-slate-800 border border-slate-600 rounded-lg hover:bg-slate-700 disabled:opacity-50 transition-colors"
+            className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-600 bg-white border border-slate-600 rounded-lg hover:bg-slate-50 disabled:opacity-50 transition-colors"
             title="Refresh Stock and Representatives"
           >
             <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin text-blue-400" : ""}`} />
@@ -309,8 +309,8 @@ export default function DistributeStock() {
         <div
           className={`flex items-center justify-between p-4 rounded-xl shadow-2xl border ${
             notification.type === "success"
-              ? "bg-emerald-900/50 border-emerald-800/50 text-emerald-300"
-              : "bg-red-900/50 border-red-800/50 text-red-300"
+              ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+              : "bg-red-50 border-red-200 text-red-700"
           } transition-all duration-300`}
         >
           <div className="flex items-center gap-3">
@@ -319,11 +319,11 @@ export default function DistributeStock() {
             ) : (
               <AlertCircle className="w-5 h-5 text-red-400 shrink-0" />
             )}
-            <span className="text-sm font-medium text-white">{notification.message}</span>
+            <span className="text-sm font-medium text-slate-900">{notification.message}</span>
           </div>
           <button
             onClick={() => setNotification(null)}
-            className="text-slate-500 hover:text-white ml-4"
+            className="text-slate-500 hover:text-slate-900 ml-4"
           >
             <X className="w-4 h-4" />
           </button>
@@ -332,12 +332,12 @@ export default function DistributeStock() {
 
       {/* Quick Status KPI Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-slate-900/80 backdrop-blur-md p-5 rounded-xl border border-slate-700 shadow-lg flex items-center justify-between">
+        <div className="bg-white/80 p-5 rounded-xl border border-slate-200 shadow-lg flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+            <p className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
               Warehouse Available Stock
             </p>
-            <p className="text-2xl font-bold text-white mt-1">
+            <p className="text-2xl font-bold text-slate-900 mt-1">
               {totalAvailableCases.toLocaleString()}
             </p>
             <span className="text-xs text-slate-500">cases on hand</span>
@@ -347,9 +347,9 @@ export default function DistributeStock() {
           </div>
         </div>
 
-        <div className="bg-slate-900/80 backdrop-blur-md p-5 rounded-xl border border-slate-700 shadow-lg flex items-center justify-between">
+        <div className="bg-white/80 p-5 rounded-xl border border-slate-200 shadow-lg flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+            <p className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
               Active Sales Reps
             </p>
             <p className="text-2xl font-bold text-emerald-400 mt-1">
@@ -362,9 +362,9 @@ export default function DistributeStock() {
           </div>
         </div>
 
-        <div className="bg-slate-900/80 backdrop-blur-md p-5 rounded-xl border border-slate-700 shadow-lg flex items-center justify-between">
+        <div className="bg-white/80 p-5 rounded-xl border border-slate-200 shadow-lg flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+            <p className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
               Total Logged Dispatches
             </p>
             <p className="text-2xl font-bold text-blue-400 mt-1">
@@ -377,9 +377,9 @@ export default function DistributeStock() {
           </div>
         </div>
 
-        <div className="bg-slate-900/80 backdrop-blur-md p-5 rounded-xl border border-slate-700 shadow-lg flex items-center justify-between">
+        <div className="bg-white/80 p-5 rounded-xl border border-slate-200 shadow-lg flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+            <p className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
               Batch Liters Selected
             </p>
             <p className="text-2xl font-bold text-cyan-400 mt-1">
@@ -394,17 +394,17 @@ export default function DistributeStock() {
       </div>
 
       {/* SECTION 1: Stock Distribution Form */}
-      <div className="bg-slate-900/80 backdrop-blur-md rounded-2xl border border-slate-700 shadow-lg overflow-hidden">
-        <div className="px-6 py-4 bg-gradient-to-r from-blue-500/20 via-indigo-500/20 to-cyan-500/20 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
+        <div className="px-6 py-4 bg-gradient-to-r from-blue-500/20 via-indigo-500/20 to-cyan-500/20 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <span className="p-1.5 bg-blue-600 text-white rounded-lg shadow-sm">
+            <span className="p-1.5 bg-blue-600 text-slate-900 rounded-lg shadow-sm">
               <Truck className="w-5 h-5" />
             </span>
             <div>
-              <h2 className="text-base font-bold text-white">
+              <h2 className="text-base font-bold text-slate-900">
                 Assign Stock to Sales Representative
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600">
                 Select representative and allocate available warehouse stock
               </p>
             </div>
@@ -426,7 +426,7 @@ export default function DistributeStock() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Sales Representative Field */}
             <div>
-              <label htmlFor="salesRepSelect" className="block text-sm font-semibold text-slate-400 mb-1.5">
+              <label htmlFor="salesRepSelect" className="block text-sm font-semibold text-slate-600 mb-1.5">
                 Assign to Sales Representative <span className="text-red-400">*</span>
               </label>
               <div className="relative rounded-xl shadow-sm">
@@ -441,7 +441,7 @@ export default function DistributeStock() {
                     if (formError) setFormError("");
                   }}
                   required
-                  className="block w-full pl-10 pr-3 py-2.5 border border-slate-600 bg-slate-950/50 rounded-xl text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                  className="block w-full pl-10 pr-3 py-2.5 border border-slate-600 bg-slate-50 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
                 >
                   {salesReps.length === 0 ? (
                     <option value="">No active sales reps registered</option>
@@ -461,7 +461,7 @@ export default function DistributeStock() {
 
             {/* Distributing Storekeeper Field */}
             <div>
-              <label htmlFor="keeperSelect" className="block text-sm font-semibold text-slate-400 mb-1.5">
+              <label htmlFor="keeperSelect" className="block text-sm font-semibold text-slate-600 mb-1.5">
                 Dispatched By (Storekeeper on Duty)
               </label>
               <div className="relative rounded-xl shadow-sm">
@@ -472,7 +472,7 @@ export default function DistributeStock() {
                   id="keeperSelect"
                   value={selectedStockkeeperId}
                   onChange={(e) => setSelectedStockkeeperId(e.target.value)}
-                  className="block w-full pl-10 pr-3 py-2.5 border border-slate-600 bg-slate-950/50 rounded-xl text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                  className="block w-full pl-10 pr-3 py-2.5 border border-slate-600 bg-slate-50 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
                 >
                   {stockkeepers.map((k) => (
                     <option key={k.id} value={k.id}>
@@ -488,9 +488,9 @@ export default function DistributeStock() {
           </div>
 
           {/* Bottle Categories Allocation Table */}
-          <div className="border border-slate-700 rounded-xl overflow-hidden">
-            <div className="px-5 py-3 bg-slate-950/50 border-b border-slate-800 flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+          <div className="border border-slate-200 rounded-xl overflow-hidden">
+            <div className="px-5 py-3 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
                 Water Bottle Categories &amp; Allocations
               </span>
               <span className="text-xs text-slate-500">
@@ -502,9 +502,9 @@ export default function DistributeStock() {
               {loading ? (
                 Array.from({ length: 4 }).map((_, idx) => (
                   <div key={idx} className="p-4 flex items-center justify-between animate-pulse">
-                    <div className="h-4 w-32 bg-slate-800 rounded" />
-                    <div className="h-4 w-20 bg-slate-800 rounded" />
-                    <div className="h-8 w-28 bg-slate-800 rounded" />
+                    <div className="h-4 w-32 bg-white rounded" />
+                    <div className="h-4 w-20 bg-white rounded" />
+                    <div className="h-8 w-28 bg-white rounded" />
                   </div>
                 ))
               ) : productTypes.length === 0 ? (
@@ -527,7 +527,7 @@ export default function DistributeStock() {
                           ? "bg-red-900/10"
                           : numericAlloc > 0
                           ? "bg-blue-900/10"
-                          : "hover:bg-slate-800/30"
+                          : "hover:bg-white/30"
                       }`}
                     >
                       {/* Product Details */}
@@ -536,7 +536,7 @@ export default function DistributeStock() {
                           {prod.size_name}
                         </div>
                         <div>
-                          <div className="font-semibold text-white">
+                          <div className="font-semibold text-slate-900">
                             {formatSizeName(prod.size_name)}
                           </div>
                           <div className="text-xs text-slate-500 flex items-center gap-2">
@@ -578,7 +578,7 @@ export default function DistributeStock() {
                             value={currentAlloc}
                             onChange={(e) => handleQuantityChange(prod.id, e.target.value)}
                             placeholder="0"
-                            className={`block w-full pr-12 pl-3 py-2 border rounded-lg text-sm font-bold text-white focus:outline-none focus:ring-2 disabled:bg-slate-900 disabled:text-slate-500 ${
+                            className={`block w-full pr-12 pl-3 py-2 border rounded-lg text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 disabled:bg-white disabled:text-slate-500 ${
                               isExceeding
                                 ? "border-red-500 ring-2 ring-red-200 bg-red-900/20"
                                 : "border-slate-600 focus:ring-blue-500 focus:border-blue-500"
@@ -598,10 +598,10 @@ export default function DistributeStock() {
 
           {/* REAL-TIME BATCH SUMMARY CARD */}
           <div className="p-5 rounded-xl bg-gradient-to-br from-blue-900/20 via-slate-900 to-indigo-900/20 border border-blue-900/30 shadow-sm">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
               <div className="flex items-center gap-2">
                 <Truck className="w-5 h-5 text-blue-400" />
-                <h3 className="text-sm font-bold text-white">
+                <h3 className="text-sm font-bold text-slate-900">
                   Distribution Batch Summary for {selectedRep?.name || "Representative"}
                 </h3>
               </div>
@@ -611,15 +611,15 @@ export default function DistributeStock() {
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-              <div className="p-3 bg-slate-950/50 rounded-lg border border-slate-800 shadow-xs">
+              <div className="p-3 bg-slate-50 rounded-lg border border-slate-100 shadow-xs">
                 <span className="text-xs text-slate-500 uppercase font-semibold">Total Cases</span>
-                <p className="text-xl font-bold text-white mt-0.5">
+                <p className="text-xl font-bold text-slate-900 mt-0.5">
                   {batchSummary.totalPackets.toLocaleString()}
                 </p>
                 <span className="text-[11px] text-slate-500">cases</span>
               </div>
 
-              <div className="p-3 bg-slate-950/50 rounded-lg border border-slate-800 shadow-xs">
+              <div className="p-3 bg-slate-50 rounded-lg border border-slate-100 shadow-xs">
                 <span className="text-xs text-slate-500 uppercase font-semibold">Total Bottles</span>
                 <p className="text-xl font-bold text-blue-400 mt-0.5">
                   {batchSummary.totalBottles.toLocaleString()}
@@ -627,7 +627,7 @@ export default function DistributeStock() {
                 <span className="text-[11px] text-slate-500">units</span>
               </div>
 
-              <div className="p-3 bg-slate-950/50 rounded-lg border border-slate-800 shadow-xs ring-2 ring-blue-500/20">
+              <div className="p-3 bg-slate-50 rounded-lg border border-slate-100 shadow-xs ring-2 ring-blue-500/20">
                 <span className="text-xs text-blue-400 uppercase font-bold">Total Volume (Liters)</span>
                 <p className="text-xl font-extrabold text-blue-400 mt-0.5">
                   {batchSummary.totalLiters.toLocaleString(undefined, { maximumFractionDigits: 1 })}
@@ -635,9 +635,9 @@ export default function DistributeStock() {
                 <span className="text-[11px] text-blue-400 font-medium">Liters dispatched</span>
               </div>
 
-              <div className="p-3 bg-slate-950/50 rounded-lg border border-slate-800 shadow-xs">
+              <div className="p-3 bg-slate-50 rounded-lg border border-slate-100 shadow-xs">
                 <span className="text-xs text-slate-500 uppercase font-semibold">Consignment Value</span>
-                <p className="text-xl font-bold text-white mt-0.5">
+                <p className="text-xl font-bold text-slate-900 mt-0.5">
                   {batchSummary.totalValueETB.toLocaleString()}
                 </p>
                 <span className="text-[11px] text-slate-500">ETB</span>
@@ -646,7 +646,7 @@ export default function DistributeStock() {
           </div>
 
           {/* Form Actions */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-slate-800">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-slate-100">
             <div className="text-xs text-slate-500 flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0" />
               <span>
@@ -665,14 +665,14 @@ export default function DistributeStock() {
                   setQuantities(resetQty);
                   setFormError("");
                 }}
-                className="w-full sm:w-auto px-4 py-2.5 text-sm font-medium text-slate-400 bg-slate-800 border border-slate-600 rounded-xl hover:bg-slate-700 transition-colors"
+                className="w-full sm:w-auto px-4 py-2.5 text-sm font-medium text-slate-600 bg-white border border-slate-600 rounded-xl hover:bg-slate-50 transition-colors"
               >
                 Clear
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting || batchSummary.totalPackets <= 0}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold text-white bg-blue-600 rounded-xl hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 transition-all shadow-lg shadow-blue-600/25"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold text-slate-900 bg-blue-600 rounded-xl hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 transition-all shadow-lg shadow-blue-600/25"
               >
                 {isSubmitting ? (
                   <>
@@ -692,17 +692,17 @@ export default function DistributeStock() {
       </div>
 
       {/* SECTION 2: Stock Distribution History Log */}
-      <div className="bg-slate-900/80 backdrop-blur-md rounded-2xl border border-slate-700 shadow-lg overflow-hidden">
-        <div className="p-5 border-b border-slate-800 bg-slate-950/70 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
+        <div className="p-5 border-b border-slate-100 bg-slate-950/70 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
+            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
               <Clock className="w-5 h-5 text-blue-400" />
               <span>Distribution History Log</span>
-              <span className="text-xs font-normal text-slate-400 bg-slate-900 px-2.5 py-0.5 rounded-full">
+              <span className="text-xs font-normal text-slate-600 bg-white px-2.5 py-0.5 rounded-full">
                 {filteredHistory.length} distribution records
               </span>
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-600 mt-0.5">
               Historical ledger of water bottles dispatched to sales representatives.
             </p>
           </div>
@@ -718,12 +718,12 @@ export default function DistributeStock() {
                 placeholder="Search sales rep, storekeeper..."
                 value={historySearch}
                 onChange={(e) => setHistorySearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 border border-slate-600 rounded-lg text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-slate-950/50"
+                className="w-full pl-9 pr-3 py-1.5 border border-slate-600 rounded-lg text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-slate-50"
               />
               {historySearch && (
                 <button
                   onClick={() => setHistorySearch("")}
-                  className="absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-500 hover:text-white"
+                  className="absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-500 hover:text-slate-900"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -734,7 +734,7 @@ export default function DistributeStock() {
             <select
               value={repFilter}
               onChange={(e) => setRepFilter(e.target.value)}
-              className="px-3 py-1.5 text-sm border border-slate-600 rounded-lg bg-slate-950/50 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="px-3 py-1.5 text-sm border border-slate-600 rounded-lg bg-slate-50 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="all">All Sales Representatives</option>
               {salesReps.map((r) => (
@@ -749,7 +749,7 @@ export default function DistributeStock() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-950/50 border-b border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <tr className="bg-slate-50 border-b border-slate-100 text-xs font-semibold uppercase tracking-wider text-slate-500">
                 <th scope="col" className="px-6 py-3.5">
                   Dispatch Date &amp; Time
                 </th>
@@ -772,19 +772,19 @@ export default function DistributeStock() {
                 Array.from({ length: 3 }).map((_, idx) => (
                   <tr key={idx} className="animate-pulse">
                     <td className="px-6 py-4">
-                      <div className="h-4 w-28 bg-slate-800 rounded" />
+                      <div className="h-4 w-28 bg-white rounded" />
                     </td>
                     <td className="px-6 py-4">
-                      <div className="h-4 w-32 bg-slate-800 rounded" />
+                      <div className="h-4 w-32 bg-white rounded" />
                     </td>
                     <td className="px-6 py-4">
-                      <div className="h-5 w-40 bg-slate-800 rounded" />
+                      <div className="h-5 w-40 bg-white rounded" />
                     </td>
                     <td className="px-6 py-4">
-                      <div className="h-4 w-16 bg-slate-800 rounded" />
+                      <div className="h-4 w-16 bg-white rounded" />
                     </td>
                     <td className="px-6 py-4">
-                      <div className="h-4 w-28 bg-slate-800 rounded" />
+                      <div className="h-4 w-28 bg-white rounded" />
                     </td>
                   </tr>
                 ))
@@ -792,11 +792,11 @@ export default function DistributeStock() {
                 <tr>
                   <td colSpan="5" className="px-6 py-10 text-center text-slate-500 text-sm">
                     <div className="max-w-sm mx-auto flex flex-col items-center">
-                      <div className="p-3 bg-slate-800 text-slate-500 rounded-full mb-2">
+                      <div className="p-3 bg-white text-slate-500 rounded-full mb-2">
                         <Truck className="w-6 h-6" />
                       </div>
-                      <p className="font-semibold text-white">No stock distributions recorded yet</p>
-                      <p className="text-xs text-slate-400 mt-1">
+                      <p className="font-semibold text-slate-900">No stock distributions recorded yet</p>
+                      <p className="text-xs text-slate-600 mt-1">
                         {historySearch || repFilter !== "all"
                           ? "No distribution logs match your search filters."
                           : "Use the form above to assign water bottles to a sales representative."}
@@ -823,10 +823,10 @@ export default function DistributeStock() {
                   });
 
                   return (
-                    <tr key={dist.id} className="hover:bg-slate-800/30 transition-colors">
+                    <tr key={dist.id} className="hover:bg-white/30 transition-colors">
                       {/* Date & Time */}
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="flex items-center gap-2 text-white">
+                        <div className="flex items-center gap-2 text-slate-900">
                           <Calendar className="w-4 h-4 text-slate-500 shrink-0" />
                           <span className="font-medium">
                             {new Date(dist.distribution_date).toLocaleDateString()}
@@ -842,7 +842,7 @@ export default function DistributeStock() {
 
                       {/* Sales Rep */}
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="font-semibold text-white flex items-center gap-1.5">
+                        <div className="font-semibold text-slate-900 flex items-center gap-1.5">
                           <UserCheck className="w-4 h-4 text-blue-400" />
                           <span>{rep?.name || <span className="text-slate-500 italic">Unknown Rep</span>}</span>
                         </div>
@@ -881,7 +881,7 @@ export default function DistributeStock() {
                       </td>
 
                       {/* Authorized Storekeeper */}
-                      <td className="px-6 py-4 whitespace-nowrap text-slate-300">
+                      <td className="px-6 py-4 whitespace-nowrap text-slate-600">
                         <div className="font-medium text-sm">
                           {keeper?.name || <span className="text-slate-500 italic">Storekeeper</span>}
                         </div>
@@ -895,7 +895,7 @@ export default function DistributeStock() {
           </table>
         </div>
 
-        <div className="px-6 py-3.5 bg-slate-950/50 border-t border-slate-800 flex items-center justify-between text-xs text-slate-500">
+        <div className="px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
           <span>Showing {filteredHistory.length} distribution log(s)</span>
           <span className="font-mono">Supabase distributions &amp; distribution_items</span>
         </div>
@@ -903,3 +903,4 @@ export default function DistributeStock() {
     </div>
   );
 }
+

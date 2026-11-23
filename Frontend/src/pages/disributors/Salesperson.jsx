@@ -9,29 +9,29 @@ import DistributionHistory from "../../component/DistributionHistory";
 const sectionConfig = [
   {
     id: "received",
-    label: "የተቀበሉ ቦታሎች",
-    description: "ከመደብሩ የተቀበሉትን የውሃ ቦታሎች ይቆጣጠሩ።",
+    label: "Received Bottles",
+    description: "Receive delivered bottles from the warehouse.",
     icon: Package,
     component: AssignedStock,
   },
   {
     id: "insert",
-    label: "የሽያጭ መዝገብ",
-    description: "አዲስ የሽያጭ ዝውውሮችን በፍጥነት ይመዝግቡ።",
+    label: "Record Sale",
+    description: "Record new sale transactions.",
     icon: FileText,
     component: InsertSale,
   },
   {
     id: "history",
-    label: "የሽያጭ ታሪክ",
-    description: "ሙሉ የሽያጭ ታሪክዎን ይመልከቱ እና ይዘምኑ።",
+    label: "Sales History",
+    description: "View full sales history.",
     icon: BarChart3,
     component: SellingHistory,
   },
   {
     id: "distributionHistory",
-    label: "የተላለፈ ታሪክ (Distribution History)",
-    description: "ከመጋዘን ለእርስዎ የተሰጡ የውሃ እቃዎች ሙሉ ታሪክ።",
+    label: "Distribution History",
+    description: "View distribution history to sales.",
     icon: Truck,
     component: DistributionHistory,
   },
@@ -48,16 +48,16 @@ function Salesperson() {
   const ActiveSectionComponent = activeMeta.component;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-slate-100 space-y-6 p-4 sm:p-6 max-w-7xl mx-auto">
-      <section class="rounded-2xl border border-slate-700 bg-slate-900/80 backdrop-blur-md p-6 shadow-lg">
-        <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-100 to-blue-100 text-slate-900 space-y-6 p-4 sm:p-6 max-w-7xl mx-auto">
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg">
+        <p className="text-xs font-semibold uppercase tracking-widest text-slate-500">
           Sales Dashboard
         </p>
         <div className="mt-3 space-y-2">
-          <h1 className="text-2xl font-semibold text-white">
+          <h1 className="text-2xl font-semibold text-slate-900">
             Manage daily activities
           </h1>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-slate-600">
             Select one of the workspaces below to keep every sales flow aligned with
             the rest of the system.
           </p>
@@ -73,8 +73,8 @@ function Salesperson() {
                 aria-pressed={activeSection === id}
                 className={`flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-all ${
                   activeSection === id
-                    ? "border-blue-500 bg-blue-600 text-white shadow-lg"
-                    : "border-slate-700 bg-slate-950/50 text-slate-400 hover:border-blue-500 hover:bg-slate-800 hover:text-white"
+                    ? "border-blue-500 bg-blue-100 text-blue-700 shadow-sm"
+                    : "border-slate-200 bg-white text-slate-600 hover:border-blue-500 hover:bg-blue-50 hover:text-blue-700"
                 }`}
               >
                 <Icon size={18} />
@@ -85,19 +85,19 @@ function Salesperson() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-slate-700 bg-slate-900/80 backdrop-blur-md p-4 shadow-lg sm:p-6">
-        <div className="mb-4 border-b border-slate-800 pb-4">
-          <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-lg sm:p-6">
+        <div className="mb-4 border-b border-slate-200 pb-4">
+          <p className="text-xs font-semibold uppercase tracking-widest text-slate-500">
             Current module
           </p>
-          <h2 className="mt-2 text-xl font-semibold text-white">
+          <h2 className="mt-2 text-xl font-semibold text-slate-900">
             {activeMeta.label}
           </h2>
-          <p className="text-sm text-slate-400">{activeMeta.description}</p>
+          <p className="text-sm text-slate-600">{activeMeta.description}</p>
         </div>
         <div
           key={activeSection}
-          className="rounded-xl bg-slate-950/50 p-2 sm:p-4 border border-slate-800"
+          className="rounded-xl bg-slate-50 p-2 sm:p-4 border border-slate-200"
         >
           <ActiveSectionComponent />
         </div>
