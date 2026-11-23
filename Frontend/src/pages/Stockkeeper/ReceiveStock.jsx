@@ -229,7 +229,7 @@ export default function ReceiveStock() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-700 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+            <span className="p-2 rounded-lg bg-emerald-500/20 text-emerald-600 border border-emerald-500/30">
               <Truck className="w-6 h-6" />
             </span>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900">
@@ -265,9 +265,9 @@ export default function ReceiveStock() {
         >
           <div className="flex items-center gap-3">
             {notification.type === "success" ? (
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
             ) : (
-              <AlertCircle className="w-5 h-5 text-red-400 shrink-0" />
+              <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
             )}
             <span className="text-sm font-medium text-slate-900">{notification.message}</span>
           </div>
@@ -292,7 +292,7 @@ export default function ReceiveStock() {
             </p>
             <span className="text-xs text-slate-500">cases / packs</span>
           </div>
-          <div className="p-3 bg-blue-500/20 text-blue-400 rounded-xl border border-blue-500/30">
+          <div className="p-3 bg-blue-500/20 text-blue-600 rounded-xl border border-blue-500/30">
             <Package className="w-6 h-6" />
           </div>
         </div>
@@ -317,14 +317,14 @@ export default function ReceiveStock() {
             <p className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
               Critical Low Stock
             </p>
-            <p className={`text-2xl font-bold mt-1 ${inventoryStats.criticalCount > 0 ? "text-red-400" : "text-emerald-400"}`}>
+            <p className={`text-2xl font-bold mt-1 ${inventoryStats.criticalCount > 0 ? "text-red-600" : "text-emerald-600"}`}>
               {inventoryStats.criticalCount}
             </p>
             <span className="text-xs text-slate-500">
               {inventoryStats.criticalCount > 0 ? "Needs replenishment" : "All levels healthy"}
             </span>
           </div>
-          <div className={`p-3 rounded-xl ${inventoryStats.criticalCount > 0 ? "bg-red-900/20 text-red-400 border border-red-900/30" : "bg-emerald-900/20 text-emerald-400 border border-emerald-900/30"}`}>
+          <div className={`p-3 rounded-xl ${inventoryStats.criticalCount > 0 ? "bg-red-50/20 text-red-600 border border-red-200/30" : "bg-emerald-50/20 text-emerald-600 border border-emerald-200/30"}`}>
             <AlertTriangle className="w-6 h-6" />
           </div>
         </div>
@@ -339,7 +339,7 @@ export default function ReceiveStock() {
             </p>
             <span className="text-xs text-slate-500">ETB (base value)</span>
           </div>
-          <div className="p-3 bg-amber-500/20 text-amber-400 rounded-xl border border-amber-500/30">
+          <div className="p-3 bg-amber-500/20 text-amber-600 rounded-xl border border-amber-500/30">
             <TrendingUp className="w-6 h-6" />
           </div>
         </div>
@@ -361,15 +361,15 @@ export default function ReceiveStock() {
               </p>
             </div>
           </div>
-          <span className="self-start sm:self-auto text-xs text-emerald-400 bg-emerald-900/30 border border-emerald-900/50 px-3 py-1 rounded-full font-semibold">
+          <span className="self-start sm:self-auto text-xs text-emerald-600 bg-emerald-900/30 border border-emerald-900/50 px-3 py-1 rounded-full font-semibold">
             Instant Warehouse Sync
           </span>
         </div>
 
         <form onSubmit={handleReceiveStockSubmit} className="p-6 space-y-6">
           {formError && (
-            <div className="p-3.5 rounded-xl bg-red-900/20 border border-red-800/50 flex items-center gap-2 text-sm text-red-300">
-              <AlertCircle className="w-5 h-5 shrink-0 text-red-400" />
+            <div className="p-3.5 rounded-xl bg-red-50/20 border border-red-200/50 flex items-center gap-2 text-sm text-red-300">
+              <AlertCircle className="w-5 h-5 shrink-0 text-red-600" />
               <span>{formError}</span>
             </div>
           )}
@@ -378,7 +378,7 @@ export default function ReceiveStock() {
             {/* Field 1: Water Bottle Category Dropdown */}
             <div>
               <label htmlFor="categorySelect" className="block text-sm font-semibold text-slate-600 mb-1.5">
-                Water Bottle Category <span className="text-red-400">*</span>
+                Water Bottle Category <span className="text-red-600">*</span>
               </label>
               <div className="relative rounded-xl shadow-sm">
                 <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
@@ -409,7 +409,7 @@ export default function ReceiveStock() {
             {/* Field 2: Numeric Quantity (Units/Cases/Packets) */}
             <div>
               <label htmlFor="quantityInput" className="block text-sm font-semibold text-slate-600 mb-1.5">
-                Quantity Received (Packets/Cases) <span className="text-red-400">*</span>
+                Quantity Received (Packets/Cases) <span className="text-red-600">*</span>
               </label>
               <div className="relative rounded-xl shadow-sm">
                 <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
@@ -491,15 +491,15 @@ export default function ReceiveStock() {
           </div>
 
           {/* AUTO-CALCULATED BATCH SUMMARY CARD */}
-          <div className="p-5 rounded-xl bg-gradient-to-br from-emerald-900/20 via-slate-900 to-cyan-900/20 border border-emerald-900/30 shadow-sm">
+          <div className="p-5 rounded-xl bg-gradient-to-br from-emerald-50/20 via-slate-50 to-cyan-50/20 border border-emerald-200/30 shadow-sm">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
               <div className="flex items-center gap-2">
-                <Droplets className="w-5 h-5 text-emerald-400" />
+                <Droplets className="w-5 h-5 text-emerald-600" />
                 <h3 className="text-sm font-bold text-slate-900">
                   Batch Summary & Volume Calculation
                 </h3>
               </div>
-              <span className="text-xs text-emerald-400 font-mono">
+              <span className="text-xs text-emerald-600 font-mono">
                 {selectedProduct ? formatSizeName(selectedProduct.size_name) : "No category selected"}
               </span>
             </div>
@@ -515,7 +515,7 @@ export default function ReceiveStock() {
 
               <div className="p-3 bg-slate-50 rounded-lg border border-slate-100 shadow-xs">
                 <span className="text-xs text-slate-500 uppercase font-semibold">Total Bottles</span>
-                <p className="text-xl font-bold text-blue-400 mt-0.5">
+                <p className="text-xl font-bold text-blue-600 mt-0.5">
                   {batchMetrics.totalBottles.toLocaleString()}
                 </p>
                 <span className="text-[11px] text-slate-500">
@@ -524,11 +524,11 @@ export default function ReceiveStock() {
               </div>
 
               <div className="p-3 bg-slate-50 rounded-lg border border-slate-100 shadow-xs ring-2 ring-emerald-500/20">
-                <span className="text-xs text-emerald-400 uppercase font-bold">Total Liters Received</span>
-                <p className="text-xl font-extrabold text-emerald-400 mt-0.5">
+                <span className="text-xs text-emerald-600 uppercase font-bold">Total Liters Received</span>
+                <p className="text-xl font-extrabold text-emerald-600 mt-0.5">
                   {batchMetrics.totalLiters.toLocaleString(undefined, { maximumFractionDigits: 1 })}
                 </p>
-                <span className="text-[11px] text-emerald-400 font-medium">Liters volume</span>
+                <span className="text-[11px] text-emerald-600 font-medium">Liters volume</span>
               </div>
 
               <div className="p-3 bg-slate-50 rounded-lg border border-slate-100 shadow-xs">
@@ -544,7 +544,7 @@ export default function ReceiveStock() {
           {/* Form Actions */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-slate-100">
             <div className="text-xs text-slate-500 flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>
                 Submission automatically increments current warehouse inventory and saves an immutable audit receipt.
               </span>
@@ -586,10 +586,10 @@ export default function ReceiveStock() {
 
       {/* SECTION 2: Current Warehouse Stock Table */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
-        <div className="p-5 border-b border-slate-100 bg-slate-950/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="p-5 border-b border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Database className="w-5 h-5 text-blue-400" />
+              <Database className="w-5 h-5 text-blue-600" />
               <span>Current Warehouse Stock</span>
               <span className="text-xs font-normal text-slate-600 bg-white px-2.5 py-0.5 rounded-full">
                 Live Inventory Levels
@@ -600,13 +600,13 @@ export default function ReceiveStock() {
             </p>
           </div>
           <div className="flex items-center gap-2 text-xs">
-            <span className="inline-flex items-center gap-1 text-emerald-400 bg-emerald-900/20 px-2 py-1 rounded-md border border-emerald-900/30 font-medium">
+            <span className="inline-flex items-center gap-1 text-emerald-600 bg-emerald-50/20 px-2 py-1 rounded-md border border-emerald-200/30 font-medium">
               <span className="w-2 h-2 rounded-full bg-emerald-400" /> &ge; 50 Optimal
             </span>
-            <span className="inline-flex items-center gap-1 text-amber-400 bg-amber-900/20 px-2 py-1 rounded-md border border-amber-900/30 font-medium">
+            <span className="inline-flex items-center gap-1 text-amber-600 bg-amber-900/20 px-2 py-1 rounded-md border border-amber-900/30 font-medium">
               <span className="w-2 h-2 rounded-full bg-amber-400" /> &lt; 50 Warning
             </span>
-            <span className="inline-flex items-center gap-1 text-red-400 bg-red-900/20 px-2 py-1 rounded-md border border-red-900/30 font-medium">
+            <span className="inline-flex items-center gap-1 text-red-600 bg-red-50/20 px-2 py-1 rounded-md border border-red-200/30 font-medium">
               <span className="w-2 h-2 rounded-full bg-red-400" /> &le; 20 Critical
             </span>
           </div>
@@ -682,12 +682,12 @@ export default function ReceiveStock() {
                   return (
                     <tr
                       key={row.product_id}
-                      className={`hover:bg-white/30 transition-colors ${isCritical ? "bg-red-900/10" : ""}`}
+                      className={`hover:bg-slate-50/30 transition-colors ${isCritical ? "bg-red-900/10" : ""}`}
                     >
                       {/* Category */}
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-lg bg-blue-900/30 border border-blue-800 flex items-center justify-center font-bold text-blue-400 text-xs">
+                          <div className="w-9 h-9 rounded-lg bg-blue-900/30 border border-blue-800 flex items-center justify-center font-bold text-blue-600 text-xs">
                             {prod?.size_name || "N/A"}
                           </div>
                           <div>
@@ -727,18 +727,18 @@ export default function ReceiveStock() {
                       {/* Critical Threshold Indicator Flag */}
                       <td className="px-6 py-4 whitespace-nowrap">
                         {isCritical ? (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-900/30 text-red-400 border border-red-800/50">
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-900/30 text-red-600 border border-red-200/50">
                             <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                            <AlertTriangle className="w-3.5 h-3.5 text-red-400" />
+                            <AlertTriangle className="w-3.5 h-3.5 text-red-600" />
                             Critical Low ({packets} left)
                           </span>
                         ) : isWarning ? (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-900/30 text-amber-400 border border-amber-800/50">
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-900/30 text-amber-600 border border-amber-800/50">
                             <span className="w-2 h-2 rounded-full bg-amber-500" />
                             Low Warning ({packets} left)
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-900/30 text-emerald-400 border border-emerald-800/50">
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-900/30 text-emerald-600 border border-emerald-200/50">
                             <span className="w-2 h-2 rounded-full bg-emerald-400" />
                             Healthy ({packets} packs)
                           </span>
@@ -755,10 +755,10 @@ export default function ReceiveStock() {
 
       {/* SECTION 3: Stock Receipt History */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
-        <div className="p-5 border-b border-slate-100 bg-slate-950/70 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="p-5 border-b border-slate-100 bg-slate-50/70 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Clock className="w-5 h-5 text-emerald-400" />
+              <Clock className="w-5 h-5 text-emerald-600" />
               <span>Stock Receipt History</span>
               <span className="text-xs font-normal text-slate-600 bg-white px-2.5 py-0.5 rounded-full">
                 {filteredHistory.length} factory deliveries
@@ -884,7 +884,7 @@ export default function ReceiveStock() {
                   const totalLiters = totalBottles * lpb;
 
                   return (
-                    <tr key={rec.id} className="hover:bg-white/30 transition-colors">
+                    <tr key={rec.id} className="hover:bg-slate-50/30 transition-colors">
                       {/* Timestamp */}
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center gap-2 text-slate-900">
@@ -900,7 +900,7 @@ export default function ReceiveStock() {
 
                       {/* Category */}
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-900/30 text-blue-400 border border-blue-800/50">
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-900/30 text-blue-600 border border-blue-800/50">
                           {formatSizeName(prod?.size_name || "N/A")}
                         </span>
                       </td>
@@ -917,7 +917,7 @@ export default function ReceiveStock() {
                       </td>
 
                       {/* Volume in Liters */}
-                      <td className="px-6 py-4 whitespace-nowrap font-semibold text-emerald-400">
+                      <td className="px-6 py-4 whitespace-nowrap font-semibold text-emerald-600">
                         {totalLiters.toLocaleString(undefined, { maximumFractionDigits: 1 })} L
                       </td>
 
@@ -959,5 +959,6 @@ export default function ReceiveStock() {
     </div>
   );
 }
+
 
 

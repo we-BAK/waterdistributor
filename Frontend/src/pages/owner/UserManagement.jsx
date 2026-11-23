@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { supabase } from '../../../supabaseClient';
 import {
   UserPlus, User, Mail, Lock, Phone, Shield, CheckCircle2, AlertCircle, Loader2
 } from 'lucide-react';
 
-const UserManagement = ({ onBack }) => {
+const UserManagement = ({ onBack: _onBack }) => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',

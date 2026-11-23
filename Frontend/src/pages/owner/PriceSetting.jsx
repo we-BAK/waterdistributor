@@ -243,7 +243,7 @@ export default function PriceSetting({ onBack, initialTab = "base" }) {
           )}
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
-              <DollarSign className="w-7 h-7 text-emerald-400" />
+              <DollarSign className="w-7 h-7 text-emerald-600" />
               Price Setting & Special Rates
             </h1>
             <p className="text-sm text-slate-600 mt-1">
@@ -259,7 +259,7 @@ export default function PriceSetting({ onBack, initialTab = "base" }) {
             className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-600 bg-white border border-slate-600 rounded-lg hover:bg-slate-50 disabled:opacity-50 transition-colors"
             title="Refresh Pricing Data"
           >
-            <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin text-emerald-400" : ""}`} />
+            <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin text-emerald-600" : ""}`} />
             <span>{refreshing ? "Refreshing..." : "Refresh"}</span>
           </button>
         </div>
@@ -276,9 +276,9 @@ export default function PriceSetting({ onBack, initialTab = "base" }) {
         >
           <div className="flex items-center gap-3">
             {notification.type === "success" ? (
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
             ) : (
-              <AlertCircle className="w-5 h-5 text-red-400 shrink-0" />
+              <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
             )}
             <span className="text-sm font-medium text-slate-900">{notification.message}</span>
           </div>
@@ -301,7 +301,7 @@ export default function PriceSetting({ onBack, initialTab = "base" }) {
               : "text-slate-600 hover:text-slate-900"
           }`}
         >
-          <Package className="w-4 h-4 text-blue-400" />
+          <Package className="w-4 h-4 text-blue-600" />
           <span>Base Retail Prices</span>
         </button>
         <button
@@ -312,10 +312,10 @@ export default function PriceSetting({ onBack, initialTab = "base" }) {
               : "text-slate-600 hover:text-slate-900"
           }`}
         >
-          <Sparkles className="w-4 h-4 text-emerald-400" />
+          <Sparkles className="w-4 h-4 text-emerald-600" />
           <span>Out-of-Town Special Rates</span>
           {specialPrices.length > 0 && (
-            <span className="ml-1 text-xs px-2 py-0.5 rounded-full bg-emerald-900/30 text-emerald-400 font-bold border border-emerald-800/50">
+            <span className="ml-1 text-xs px-2 py-0.5 rounded-full bg-emerald-900/30 text-emerald-600 font-bold border border-emerald-200/50">
               {specialPrices.length}
             </span>
           )}
@@ -326,8 +326,8 @@ export default function PriceSetting({ onBack, initialTab = "base" }) {
       {activeTab === "base" && (
         <div className="space-y-6">
           {/* Quick Notice Banner */}
-          <div className="p-4 rounded-xl bg-blue-900/20 border border-blue-800/30 text-blue-300 flex items-start gap-3">
-            <Info className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
+          <div className="p-4 rounded-xl bg-blue-100 border border-blue-800/30 text-blue-300 flex items-start gap-3">
+            <Info className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
             <div className="text-xs sm:text-sm">
               <p className="font-semibold text-slate-900">
                 Standard Base Retail Price Rules:
@@ -344,7 +344,7 @@ export default function PriceSetting({ onBack, initialTab = "base" }) {
             <div className="px-6 py-4 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
               <div>
                 <h2 className="text-base font-semibold text-slate-900 flex items-center gap-2">
-                  <Package className="w-5 h-5 text-blue-400" />
+                  <Package className="w-5 h-5 text-blue-600" />
                   <span>Standard Product Catalog & Base Prices</span>
                 </h2>
                 <p className="text-xs text-slate-600 mt-0.5">
@@ -414,11 +414,11 @@ export default function PriceSetting({ onBack, initialTab = "base" }) {
                           : "0.00";
 
                       return (
-                        <tr key={product.id} className="hover:bg-white/30 transition-colors">
+                        <tr key={product.id} className="hover:bg-slate-50/30 transition-colors">
                           {/* Bottle Category */}
                           <td className="px-6 py-4 whitespace-nowrap">
                             <div className="flex items-center gap-3">
-                              <div className="w-10 h-10 rounded-lg bg-blue-900/30 border border-blue-800 flex items-center justify-center text-blue-400 font-bold text-sm">
+                              <div className="w-10 h-10 rounded-lg bg-blue-900/30 border border-blue-800 flex items-center justify-center text-blue-600 font-bold text-sm">
                                 {product.size_name}
                               </div>
                               <div>
@@ -514,7 +514,7 @@ export default function PriceSetting({ onBack, initialTab = "base" }) {
                               <button
                                 type="button"
                                 onClick={() => handleStartEditBase(product)}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-blue-400 bg-blue-900/20 border border-blue-800/30 rounded-lg hover:bg-blue-600 hover:text-slate-900 transition-all shadow-sm"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-100 border border-blue-800/30 rounded-lg hover:bg-blue-600 hover:text-slate-900 transition-all shadow-sm"
                               >
                                 <Edit2 className="w-3.5 h-3.5" />
                                 <span>Edit Base Price</span>
@@ -539,20 +539,20 @@ export default function PriceSetting({ onBack, initialTab = "base" }) {
           <div className="bg-white rounded-xl border border-slate-200 shadow-lg overflow-hidden">
             <div className="px-6 py-4 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border-b border-slate-100 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-emerald-400" />
+                <Sparkles className="w-5 h-5 text-emerald-600" />
                 <h2 className="text-base font-semibold text-slate-900">
                   Assign Out-of-Town Special Rate
                 </h2>
               </div>
-              <span className="text-xs text-emerald-400 bg-emerald-900/30 px-2.5 py-1 rounded-full border border-emerald-800/30 font-medium">
+              <span className="text-xs text-emerald-600 bg-emerald-900/30 px-2.5 py-1 rounded-full border border-emerald-800/30 font-medium">
                 Custom Rep Pricing
               </span>
             </div>
 
             <form onSubmit={handleSaveSpecialPrice} className="p-6">
               {specialFormError && (
-                <div className="mb-4 p-3 rounded-lg bg-red-900/20 border border-red-800/50 flex items-center gap-2 text-sm text-red-300">
-                  <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+                <div className="mb-4 p-3 rounded-lg bg-red-50/20 border border-red-200/50 flex items-center gap-2 text-sm text-red-300">
+                  <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
                   <span>{specialFormError}</span>
                 </div>
               )}
@@ -561,7 +561,7 @@ export default function PriceSetting({ onBack, initialTab = "base" }) {
                 {/* Field 1: Active Sales Representative Dropdown */}
                 <div>
                   <label htmlFor="salesRepSelect" className="block text-sm font-medium text-slate-600 mb-1">
-                    Sales Representative <span className="text-red-400">*</span>
+                    Sales Representative <span className="text-red-600">*</span>
                   </label>
                   <div className="relative rounded-lg shadow-sm">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
@@ -593,7 +593,7 @@ export default function PriceSetting({ onBack, initialTab = "base" }) {
                 {/* Field 2: Bottle Category */}
                 <div>
                   <label htmlFor="bottleSelect" className="block text-sm font-medium text-slate-600 mb-1">
-                    Bottle Category <span className="text-red-400">*</span>
+                    Bottle Category <span className="text-red-600">*</span>
                   </label>
                   <div className="relative rounded-lg shadow-sm">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
@@ -624,7 +624,7 @@ export default function PriceSetting({ onBack, initialTab = "base" }) {
                 {/* Field 3: Special Custom Price Input */}
                 <div>
                   <label htmlFor="specialRateInput" className="block text-sm font-medium text-slate-600 mb-1">
-                    Special Rate / Packet (ETB) <span className="text-red-400">*</span>
+                    Special Rate / Packet (ETB) <span className="text-red-600">*</span>
                   </label>
                   <div className="relative rounded-lg shadow-sm">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
@@ -661,19 +661,19 @@ export default function PriceSetting({ onBack, initialTab = "base" }) {
                     Standard Base: <strong className="text-slate-900">{currentlySelectedProduct.base_price_per_packet} ETB</strong>
                   </span>
                   <span>→</span>
-                  <span className="text-emerald-400 font-semibold">
+                  <span className="text-emerald-600 font-semibold">
                     New Special: <strong>{parseFloat(specialPriceInput)} ETB</strong>
                   </span>
                   {(() => {
                     const diff = parseFloat(specialPriceInput) - currentlySelectedProduct.base_price_per_packet;
                     if (diff === 0) return <span className="text-slate-500">(Same as standard base price)</span>;
                     return diff < 0 ? (
-                      <span className="inline-flex items-center gap-1 text-emerald-400 font-semibold bg-emerald-900/30 px-2 py-0.5 rounded border border-emerald-800/30">
+                      <span className="inline-flex items-center gap-1 text-emerald-600 font-semibold bg-emerald-900/30 px-2 py-0.5 rounded border border-emerald-800/30">
                         <TrendingDown className="w-3.5 h-3.5" />
                         {Math.abs(diff).toFixed(2)} ETB discount per pack
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-amber-400 font-semibold bg-amber-900/30 px-2 py-0.5 rounded border border-amber-800/30">
+                      <span className="inline-flex items-center gap-1 text-amber-600 font-semibold bg-amber-900/30 px-2 py-0.5 rounded border border-amber-800/30">
                         <TrendingUp className="w-3.5 h-3.5" />
                         +{diff.toFixed(2)} ETB markup per pack
                       </span>
@@ -684,7 +684,7 @@ export default function PriceSetting({ onBack, initialTab = "base" }) {
 
               <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-100">
                 <div className="flex items-center gap-2 text-xs text-slate-500">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span>Overrides will safely persist in the <strong className="text-slate-900">special_prices</strong> table.</span>
                 </div>
                 <button
@@ -713,7 +713,7 @@ export default function PriceSetting({ onBack, initialTab = "base" }) {
             <div className="p-5 border-b border-slate-100 bg-slate-50 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div>
                 <h2 className="text-base font-semibold text-slate-900 flex items-center gap-2">
-                  <Tag className="w-5 h-5 text-emerald-400" />
+                  <Tag className="w-5 h-5 text-emerald-600" />
                   <span>Configured Special Rates Roster</span>
                   <span className="text-xs font-normal text-slate-600 bg-white px-2.5 py-0.5 rounded-full border border-slate-100">
                     {filteredSpecialPrices.length} active override(s)
@@ -797,7 +797,7 @@ export default function PriceSetting({ onBack, initialTab = "base" }) {
                     <tr>
                       <td colSpan="6" className="px-6 py-10 text-center text-slate-500 text-sm">
                         <div className="max-w-sm mx-auto flex flex-col items-center">
-                          <div className="p-3 bg-emerald-900/30 text-emerald-400 rounded-full mb-2 border border-emerald-800/30">
+                          <div className="p-3 bg-emerald-900/30 text-emerald-600 rounded-full mb-2 border border-emerald-800/30">
                             <Tag className="w-6 h-6" />
                           </div>
                           <p className="font-semibold text-slate-900">No special rates configured</p>
@@ -818,7 +818,7 @@ export default function PriceSetting({ onBack, initialTab = "base" }) {
                       const diff = specialPrice - basePrice;
 
                       return (
-                        <tr key={sp.id} className="hover:bg-white/30 transition-colors">
+                        <tr key={sp.id} className="hover:bg-slate-50/30 transition-colors">
                           {/* Sales Rep */}
                           <td className="px-6 py-4 whitespace-nowrap">
                             <div className="font-medium text-slate-900">
@@ -831,14 +831,14 @@ export default function PriceSetting({ onBack, initialTab = "base" }) {
 
                           {/* Category */}
                           <td className="px-6 py-4 whitespace-nowrap">
-                            <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-900/30 text-blue-400 border border-blue-800/30">
+                            <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-900/30 text-blue-600 border border-blue-800/30">
                               {formatSizeName(product?.size_name || "N/A")}
                             </span>
                           </td>
 
                           {/* Special Rate */}
                           <td className="px-6 py-4 whitespace-nowrap">
-                            <span className="text-base font-bold text-emerald-400">
+                            <span className="text-base font-bold text-emerald-600">
                               {specialPrice.toLocaleString()} ETB
                             </span>
                             <span className="text-xs text-slate-500 ml-1">/ pack</span>
@@ -854,12 +854,12 @@ export default function PriceSetting({ onBack, initialTab = "base" }) {
                             {diff === 0 ? (
                               <span className="text-xs text-slate-600 font-medium">Equal to base</span>
                             ) : diff < 0 ? (
-                              <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 bg-emerald-900/30 px-2 py-0.5 rounded border border-emerald-800/30">
+                              <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 bg-emerald-900/30 px-2 py-0.5 rounded border border-emerald-800/30">
                                 <TrendingDown className="w-3.5 h-3.5" />
                                 -{Math.abs(diff).toFixed(2)} ETB
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-400 bg-amber-900/30 px-2 py-0.5 rounded border border-amber-800/30">
+                              <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 bg-amber-900/30 px-2 py-0.5 rounded border border-amber-800/30">
                                 <TrendingUp className="w-3.5 h-3.5" />
                                 +{diff.toFixed(2)} ETB
                               </span>
@@ -871,7 +871,7 @@ export default function PriceSetting({ onBack, initialTab = "base" }) {
                             <button
                               type="button"
                               onClick={() => handleDeleteSpecialPrice(sp)}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-red-400 bg-white border border-red-900/30 rounded-lg hover:bg-red-900/20 hover:text-red-300 transition-colors shadow-sm"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-red-600 bg-white border border-red-200/30 rounded-lg hover:bg-red-50/20 hover:text-red-300 transition-colors shadow-sm"
                               title="Revert back to standard base price"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -896,4 +896,5 @@ export default function PriceSetting({ onBack, initialTab = "base" }) {
     </div>
   );
 }
+
 

@@ -202,7 +202,7 @@ export default function SellingHistory() {
       {/* Top Header Card */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-lg">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 bg-blue-500/20 text-blue-400 rounded-xl border border-blue-500/30">
+          <div className="p-2.5 bg-blue-500/20 text-blue-600 rounded-xl border border-blue-500/30">
             <BarChart3 size={24} />
           </div>
           <div>
@@ -242,7 +242,7 @@ export default function SellingHistory() {
             </p>
             <p className="text-xs text-slate-500 mt-1">{filteredSales.length} የሽያጭ መስመሮች</p>
           </div>
-          <div className="p-3 bg-blue-500/20 text-blue-400 rounded-xl border border-blue-500/30">
+          <div className="p-3 bg-blue-500/20 text-blue-600 rounded-xl border border-blue-500/30">
             <Package size={24} />
           </div>
         </div>
@@ -253,13 +253,13 @@ export default function SellingHistory() {
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">
               የተሸጡ ቦታሎች (Bottles Sold)
             </p>
-            <p className="text-2xl font-extrabold text-blue-400 mt-1">
+            <p className="text-2xl font-extrabold text-blue-600 mt-1">
               {totalQuantityBottles.toLocaleString()}
               <span className="text-xs font-normal text-slate-500 ml-1">ነጠላ ቦታል</span>
             </p>
             <p className="text-xs text-slate-500 mt-1">ለደንበኞች የተሰራጨ</p>
           </div>
-          <div className="p-3 bg-indigo-500/20 text-indigo-400 rounded-xl border border-indigo-500/30">
+          <div className="p-3 bg-indigo-500/20 text-indigo-600 rounded-xl border border-indigo-500/30">
             <Milk size={24} />
           </div>
         </div>
@@ -270,13 +270,13 @@ export default function SellingHistory() {
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">
               ጠቅላላ ገቢ (Total Revenue)
             </p>
-            <p className="text-2xl font-extrabold text-emerald-400 mt-1">
+            <p className="text-2xl font-extrabold text-emerald-600 mt-1">
               {totalRevenue.toLocaleString()}
               <span className="text-xs font-normal text-slate-500 ml-1">ETB</span>
             </p>
             <p className="text-xs text-slate-500 mt-1">የሽያጭ ገቢ</p>
           </div>
-          <div className="p-3 bg-emerald-500/20 text-emerald-400 rounded-xl border border-emerald-500/30">
+          <div className="p-3 bg-emerald-500/20 text-emerald-600 rounded-xl border border-emerald-500/30">
             <DollarSign size={24} />
           </div>
         </div>
@@ -287,13 +287,13 @@ export default function SellingHistory() {
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">
               የሽያጭ ትዕዛዞች (Sales Orders)
             </p>
-            <p className="text-2xl font-extrabold text-purple-400 mt-1">
+            <p className="text-2xl font-extrabold text-purple-600 mt-1">
               {totalOrdersCount.toLocaleString()}
               <span className="text-xs font-normal text-slate-500 ml-1">ትዕዛዞች</span>
             </p>
             <p className="text-xs text-slate-500 mt-1">የተመዘገቡ ግብይቶች</p>
           </div>
-          <div className="p-3 bg-purple-500/20 text-purple-400 rounded-xl border border-purple-500/30">
+          <div className="p-3 bg-purple-500/20 text-purple-600 rounded-xl border border-purple-500/30">
             <Layers size={24} />
           </div>
         </div>
@@ -386,7 +386,7 @@ export default function SellingHistory() {
 
       {/* Error Message Banner */}
       {error && (
-        <div className="p-4 bg-red-950/50 border border-red-800/50 rounded-xl text-red-300 text-sm flex items-center justify-between">
+        <div className="p-4 bg-red-950/50 border border-red-200/50 rounded-xl text-red-300 text-sm flex items-center justify-between">
           <span>{error}</span>
           <button
             onClick={() => loadHistory(true)}
@@ -434,7 +434,7 @@ export default function SellingHistory() {
                 <tr>
                   <td colSpan="9" className="py-12 text-center text-slate-500">
                     <div className="flex flex-col items-center justify-center gap-3">
-                      <RefreshCw size={24} className="animate-spin text-blue-400" />
+                      <RefreshCw size={24} className="animate-spin text-blue-600" />
                       <span>የሽያጭ ታሪክ መረጃ እየተጫነ ነው (Loading sales records)...</span>
                     </div>
                   </td>
@@ -449,7 +449,7 @@ export default function SellingHistory() {
                 filteredSales.map((item, index) => (
                   <tr
                     key={item.id}
-                    className="hover:bg-white/30 transition-colors"
+                    className="hover:bg-slate-50/30 transition-colors"
                   >
                     <td className="py-3.5 px-4 text-center font-medium text-slate-500">
                       {index + 1}
@@ -470,7 +470,7 @@ export default function SellingHistory() {
                     <td className="py-3.5 px-4 text-right text-slate-600">
                       {item.unitPrice.toLocaleString()} ETB
                     </td>
-                    <td className="py-3.5 px-4 text-right font-bold text-emerald-400">
+                    <td className="py-3.5 px-4 text-right font-bold text-emerald-600">
                       {item.totalPrice.toLocaleString()} ETB
                     </td>
                     <td className="py-3.5 px-4 text-slate-600 text-xs">
@@ -497,7 +497,7 @@ export default function SellingHistory() {
                   <td colSpan="2" className="py-4 px-4 text-slate-900 uppercase tracking-wide">
                     ጠቅላላ ድምር (Grand Total)
                   </td>
-                  <td className="py-4 px-4 text-right text-blue-400 font-extrabold text-base">
+                  <td className="py-4 px-4 text-right text-blue-600 font-extrabold text-base">
                     {totalQuantityCases.toLocaleString()} ካርቶን
                   </td>
                   <td className="py-4 px-4 text-right text-slate-500">-</td>
@@ -505,7 +505,7 @@ export default function SellingHistory() {
                     {totalQuantityBottles.toLocaleString()} ቦታል
                   </td>
                   <td className="py-4 px-4 text-right text-slate-500">-</td>
-                  <td className="py-4 px-4 text-right text-emerald-400 font-extrabold text-base">
+                  <td className="py-4 px-4 text-right text-emerald-600 font-extrabold text-base">
                     {totalRevenue.toLocaleString()} ETB
                   </td>
                   <td colSpan="2" className="py-4 px-4 text-center text-xs text-slate-500">
@@ -520,4 +520,5 @@ export default function SellingHistory() {
     </div>
   );
 }
+
 
