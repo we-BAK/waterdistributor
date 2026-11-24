@@ -1,29 +1,39 @@
 import React, { useState, useEffect, useRef } from "react";
-import "./OwnerDashboard.css";
 import {
-  CircleUser,
   Milk,
-  Home,
   X,
   Lock,
   Eye,
   EyeOff,
   Users,
   DollarSign,
-  UserPlus,
   ArrowLeft,
-  Download,
-  Calendar,
   RefreshCw,
-  TrendingUp,
   Package,
   BarChart3,
   FileText,
-  CheckCircle2,
-  AlertTriangle,
-  Layers,
-  Filter,
+  Settings,
 } from "lucide-react";
+import {
+  PageHeader,
+  StatCard,
+  SectionCard,
+  DataTable,
+  EmptyRow,
+  StatusBadge,
+  secondaryButtonClass,
+  pillActiveClass,
+  pillIdleClass,
+  fieldClass,
+  primaryButtonClass,
+  alertErrorClass,
+  alertSuccessClass,
+  pageClass,
+  thClass,
+  tdClass,
+  tableHeadClass,
+  tableRowClass,
+} from "../../component/ui/ui";
 import UserManagement from "./UserManagement";
 import PriceSetting from "./PriceSetting";
 import { fetchStockReceiptHistory, fetchCurrentInventory } from "../../api/inventoryService";
@@ -31,7 +41,6 @@ import { fetchAllSalesRecords } from "../../api/salesService";
 
 export default function OwnerDashboard() {
   const [activeSection, setActiveSection] = useState("overview");
-  const [open, setOpen] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [showCurrentPassword, setShowCurrentPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
@@ -43,22 +52,7 @@ export default function OwnerDashboard() {
   });
   const [passwordError, setPasswordError] = useState("");
   const [passwordSuccess, setPasswordSuccess] = useState("");
-  const dropdownRef = useRef(null);
   const settingsModalRef = useRef(null);
-
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setOpen(false);
-      }
-    };
-    if (open) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, [open]);
 
   useEffect(() => {
     if (showSettings) {
@@ -246,7 +240,6 @@ export default function OwnerDashboard() {
   const totalRevenue = totalSoldDataState.reduce((sum, item) => sum + item.price, 0);
 
   const reportData = activeSection === "report" ? getFilteredReportData() : null;
-  const reconciliation = activeSection === "report" ? getCategoryReconciliation(reportData) : null;
 
   const getFilteredReportData = () => {
     const now = new Date();
@@ -373,7 +366,6 @@ export default function OwnerDashboard() {
   };
 
   const handleSettingsClick = () => {
-    setOpen(false);
     setShowSettings(true);
   };
 
@@ -441,702 +433,420 @@ export default function OwnerDashboard() {
     return totalSoldDataState;
   };
 
+  const sectionCopy = {
+    overview: {
+      title: "Welcome to Owner Dashboard",
+      description: "Manage your water distribution business efficiently and effectively.",
+    },
+    totalReceived: {
+      title: "Total Received Water Bottles",
+      description: "Complete history of all stock received from factory.",
+    },
+    currentStock: {
+      title: "Current Stock",
+      description: "Current inventory of water bottles in stock.",
+    },
+    totalSold: {
+      title: "Total Sold Water Bottles",
+      description: "Complete history of all water bottles sold.",
+    },
+    report: {
+      title: "Complete Report",
+      description: "Comprehensive report of all operations.",
+    },
+    users: {
+      title: "User Management",
+      description: "Add, manage, and control user access to the system.",
+    },
+    setPrices: {
+      title: "Set Prices",
+      description: "Set and manage prices for different water bottle categories.",
+    },
+  };
+
+  const copy = sectionCopy[activeSection] || sectionCopy.overview;
+  const receivedRows = getFilteredReportData().totalReceived;
+  const soldRows = getFilteredSoldData();
+
+  const navItems = [
+    { id: "totalReceived", title: "Total Received", subtitle: "አጠቃላይ የተረከብነው", icon: Package },
+    { id: "currentStock", title: "Current Stock", subtitle: "አሁን ያለ ክምችት", icon: Milk },
+    { id: "totalSold", title: "Total Sold", subtitle: "አጠቃላይ የተሸጠ", icon: BarChart3 },
+    { id: "report", title: "Report", subtitle: "Complete Report", icon: FileText },
+    { id: "users", title: "User Management", subtitle: "Manage Users", icon: Users },
+    { id: "setPrices", title: "Set Prices", subtitle: "Manage Prices", icon: DollarSign },
+  ];
+
+  const refreshButton = (onClick, spinning, label) => (
+    <button type="button" onClick={onClick} disabled={spinning} className={secondaryButtonClass}>
+      <RefreshCw size={14} className={spinning ? "animate-spin" : ""} />
+      <span>{spinning ? "Refreshing..." : label}</span>
+    </button>
+  );
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-100 to-blue-100 text-slate-900">
-      <div className="max-w-7xl mx-auto p-4 md:p-6 space-y-6">
-        <header className="bg-white border border-slate-200 rounded-2xl p-6 mb-4 shadow-sm">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <div className="header-content">
-              <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-                {activeSection === "overview" && "Welcome to Owner Dashboard"}
-                {activeSection === "totalReceived" && "Total Received Water Bottles"}
-                {activeSection === "currentStock" && "Current Stock"}
-                {activeSection === "totalSold" && "Total Sold Water Bottles"}
-                {activeSection === "report" && "Complete Report"}
-                {activeSection === "users" && "User Management"}
-                {activeSection === "setPrices" && "Set Prices"}
-              </h1>
-              <p className="text-sm text-slate-600 mt-1">
-                {activeSection === "overview" &&
-                  "Manage your water distribution business efficiently and effectively."}
-                {activeSection === "totalReceived" &&
-                  "Complete history of all stock received from factory."}
-                {activeSection === "currentStock" &&
-                  "Current inventory of water bottles in stock."}
-                {activeSection === "totalSold" &&
-                  "Complete history of all water bottles sold."}
-                {activeSection === "report" &&
-                  "Comprehensive report of all operations."}
-                {activeSection === "users" &&
-                  "Add, manage, and control user access to the system."}
-                {activeSection === "setPrices" &&
-                  "Set and manage prices for different water bottle categories."}
+    <div className={pageClass}>
+      <PageHeader
+        eyebrow="Owner"
+        title={copy.title}
+        description={copy.description}
+        icon={BarChart3}
+        actions={
+          <>
+            {activeSection !== "overview" && (
+              <button
+                type="button"
+                className={secondaryButtonClass}
+                onClick={(e) => handleMenuClick("overview", e)}
+              >
+                <ArrowLeft size={16} />
+                Back to Overview
+              </button>
+            )}
+            <button type="button" className={secondaryButtonClass} onClick={handleSettingsClick}>
+              <Settings size={16} />
+              Settings
+            </button>
+          </>
+        }
+      />
+
+      {activeSection === "overview" && (
+        <>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={(e) => handleMenuClick(item.id, e)}
+                  className="flex cursor-pointer items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"
+                >
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-600">
+                    <Icon size={20} />
+                  </span>
+                  <span>
+                    <span className="block text-base font-semibold text-slate-900">{item.title}</span>
+                    <span className="block text-sm text-slate-500">{item.subtitle}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <StatCard icon={Package} label="Total Received" value={totalReceived.toLocaleString()} hint="All time" />
+            <StatCard icon={Milk} label="Current Stock" value={totalCurrentStock.toLocaleString()} hint="In stock" />
+            <StatCard icon={BarChart3} label="Total Sold" value={totalSold.toLocaleString()} hint="All time" />
+            <StatCard icon={DollarSign} label="Total Revenue" value={`${totalRevenue.toLocaleString()} ETB`} hint="Total earnings" />
+          </div>
+        </>
+      )}
+
+      {activeSection !== "overview" &&
+        activeSection !== "users" &&
+        activeSection !== "setPrices" && (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <StatCard
+              icon={
+                activeSection === "totalSold"
+                  ? BarChart3
+                  : activeSection === "report"
+                  ? DollarSign
+                  : Package
+              }
+              label={
+                activeSection === "totalReceived"
+                  ? "Total Received"
+                  : activeSection === "currentStock"
+                  ? "Current Stock"
+                  : activeSection === "totalSold"
+                  ? "Total Sold"
+                  : "Total Revenue"
+              }
+              value={
+                activeSection === "totalReceived"
+                  ? totalReceived.toLocaleString()
+                  : activeSection === "currentStock"
+                  ? totalCurrentStock.toLocaleString()
+                  : activeSection === "totalSold"
+                  ? totalSold.toLocaleString()
+                  : `${totalRevenue.toLocaleString()} ETB`
+              }
+              hint={
+                activeSection === "currentStock"
+                  ? "In stock"
+                  : activeSection === "report"
+                  ? "Total earnings"
+                  : "All time"
+              }
+            />
+          </div>
+        )}
+
+      {activeSection === "totalReceived" && (
+        <SectionCard>
+          <div className="flex flex-col gap-3 border-b border-slate-100 bg-slate-50 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-lg font-semibold text-slate-900">Received Stock Records</h2>
+              <p className="mt-0.5 text-sm text-slate-500">
+                All water bottles received from the factory.
               </p>
             </div>
-            <div className="profile-area flex items-center gap-4" ref={dropdownRef}>
-              <div onClick={() => setOpen(!open)} className="profile-icon">
-                <CircleUser color="#3b82f6" size={28} strokeWidth={2.5} />
-              </div>
-              {open && (
-                <div className="dropdown absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-slate-200 py-2">
-                  <p className="px-4 py-2 text-slate-900 text-sm font-medium border-b border-slate-100">
-                    Aby
-                  </p>
-                  <button
-                    onClick={handleSettingsClick}
-                    className="w-full text-left px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
-                  >
-                    Settings
-                  </button>
-                  <button
-                    onClick={() => setOpen(false)}
-                    className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 hover:text-red-700 transition-colors"
-                  >
-                    Logout
-                  </button>
-                </div>
+            {refreshButton(loadReceivedStock, loadingReceived, "Refresh")}
+          </div>
+          <DataTable>
+            <thead>
+              <tr className={tableHeadClass}>
+                <th className={thClass}>Category (Liters)</th>
+                <th className={thClass}>Quantity (Cases)</th>
+                <th className={thClass}>Unit Price</th>
+                <th className={thClass}>Delivery Date</th>
+                <th className={thClass}>Store Keeper Name</th>
+              </tr>
+            </thead>
+            <tbody>
+              {loadingReceived ? (
+                <EmptyRow colSpan={5}>Loading received stock from database...</EmptyRow>
+              ) : receivedRows.length === 0 ? (
+                <EmptyRow colSpan={5}>No factory delivery records found in the database.</EmptyRow>
+              ) : (
+                receivedRows.map((record, index) => (
+                  <tr key={record.id || index} className={tableRowClass}>
+                    <td className={`${tdClass} font-semibold text-slate-900`}>{record.category}</td>
+                    <td className={tdClass}>{record.quantity.toLocaleString()}</td>
+                    <td className={tdClass}>{record.unitPrice.toLocaleString()} ETB</td>
+                    <td className={tdClass}>{record.date}</td>
+                    <td className={tdClass}>{record.storeKeeperName}</td>
+                  </tr>
+                ))
               )}
+            </tbody>
+          </DataTable>
+        </SectionCard>
+      )}
+
+      {activeSection === "currentStock" && (
+        <SectionCard>
+          <div className="flex flex-col gap-3 border-b border-slate-100 bg-slate-50 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-lg font-semibold text-slate-900">Current Warehouse Stock Records</h2>
+              <p className="mt-0.5 text-sm text-slate-500">
+                Live inventory on hand per bottle category.
+              </p>
+            </div>
+            {refreshButton(loadCurrentStock, loadingCurrentStock, "Refresh")}
+          </div>
+          <DataTable>
+            <thead>
+              <tr className={tableHeadClass}>
+                <th className={thClass}>Category (Size)</th>
+                <th className={thClass}>Quantity (Cases)</th>
+                <th className={thClass}>Unit Price</th>
+                <th className={thClass}>Total Value</th>
+                <th className={thClass}>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {loadingCurrentStock ? (
+                <EmptyRow colSpan={5}>Loading current stock from database...</EmptyRow>
+              ) : currentStockData.length === 0 ? (
+                <EmptyRow colSpan={5}>No current inventory records found in database.</EmptyRow>
+              ) : (
+                currentStockData.map((record) => {
+                  const isLowStock = record.quantity <= 15;
+                  const isOut = record.quantity === 0;
+                  return (
+                    <tr key={record.productId} className={tableRowClass}>
+                      <td className={`${tdClass} font-semibold text-slate-900`}>{record.category}</td>
+                      <td className={tdClass}>{record.quantity.toLocaleString()} cases</td>
+                      <td className={tdClass}>{record.unitPrice.toLocaleString()} ETB</td>
+                      <td className={tdClass}>{record.price.toLocaleString()} ETB</td>
+                      <td className={tdClass}>
+                        {isOut ? (
+                          <StatusBadge tone="danger">Out of Stock</StatusBadge>
+                        ) : isLowStock ? (
+                          <StatusBadge tone="warning">Low Stock</StatusBadge>
+                        ) : (
+                          <StatusBadge tone="success">In Stock</StatusBadge>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
+          </DataTable>
+        </SectionCard>
+      )}
+
+      {activeSection === "totalSold" && (
+        <SectionCard>
+          <div className="flex flex-col gap-3 border-b border-slate-100 bg-slate-50 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-lg font-semibold text-slate-900">Sold Stock Records</h2>
+              <p className="mt-0.5 text-sm text-slate-500">
+                All water bottles sold by sales representatives.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {[
+                ["all", "All"],
+                ["weekly", "Weekly"],
+                ["monthly", "Monthly"],
+                ["yearly", "Yearly"],
+              ].map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  className={soldFilter === value ? pillActiveClass : pillIdleClass}
+                  onClick={() => setSoldFilter(value)}
+                >
+                  {label}
+                </button>
+              ))}
+              {refreshButton(loadSoldStock, loadingSold, "Refresh")}
             </div>
           </div>
-        </header>
+          <DataTable>
+            <thead>
+              <tr className={tableHeadClass}>
+                <th className={thClass}>Category (Size)</th>
+                <th className={thClass}>Quantity (Cases)</th>
+                <th className={thClass}>Sales Representative</th>
+                <th className={thClass}>Sale Date</th>
+                <th className={thClass}>Total Revenue</th>
+              </tr>
+            </thead>
+            <tbody>
+              {loadingSold ? (
+                <EmptyRow colSpan={5}>Loading sales transactions from database...</EmptyRow>
+              ) : soldRows.length === 0 ? (
+                <EmptyRow colSpan={5}>No sales transactions found in database for this period.</EmptyRow>
+              ) : (
+                soldRows.map((record, index) => (
+                  <tr key={record.id || index} className={tableRowClass}>
+                    <td className={`${tdClass} font-semibold text-slate-900`}>{record.category}</td>
+                    <td className={tdClass}>{record.quantity.toLocaleString()} cases</td>
+                    <td className={tdClass}>{record.salesPersonName}</td>
+                    <td className={tdClass}>{record.date}</td>
+                    <td className={`${tdClass} font-semibold text-slate-900`}>
+                      {record.price.toLocaleString()} ETB
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </DataTable>
+        </SectionCard>
+      )}
 
-        <div className="content-body">
-          {activeSection === "overview" && (
-            <div className="overview-container">
-              <div className="navigation-cards">
-                <div
-                  className="nav-card"
-                  onClick={(e) => handleMenuClick("totalReceived", e)}
-                >
-                  <div className="nav-card-icon">
-                    <Milk size={32} />
-                  </div>
-                  <div className="nav-card-content">
-                    <h3 className="nav-card-title">Total Received</h3>
-                    <p className="nav-card-subtitle">አጠቃላይ የተረከብነው</p>
-                  </div>
-                </div>
-                <div
-                  className="nav-card"
-                  onClick={(e) => handleMenuClick("currentStock", e)}
-                >
-                  <div className="nav-card-icon">
-                    <Milk size={32} />
-                  </div>
-                  <div className="nav-card-content">
-                    <h3 className="nav-card-title">Current Stock</h3>
-                    <p className="nav-card-subtitle">አሁን ያለ ክምችት</p>
-                  </div>
-                </div>
-                <div className="nav-card" onClick={(e) => handleMenuClick("totalSold", e)}>
-                  <div className="nav-card-icon">📈</div>
-                  <div className="nav-card-content">
-                    <h3 className="nav-card-title">Total Sold</h3>
-                    <p className="nav-card-subtitle">አጠቃላይ የተሸጠ</p>
-                  </div>
-                </div>
-                <div className="nav-card" onClick={(e) => handleMenuClick("report", e)}>
-                  <div className="nav-card-icon">📄</div>
-                  <div className="nav-card-content">
-                    <h3 className="nav-card-title">Report</h3>
-                    <p className="nav-card-subtitle">Complete Report</p>
-                  </div>
-                </div>
-                <div className="nav-card" onClick={(e) => handleMenuClick("users", e)}>
-                  <div className="nav-card-icon">
-                    <Users size={32} />
-                  </div>
-                  <div className="nav-card-content">
-                    <h3 className="nav-card-title">User Management</h3>
-                    <p className="nav-card-subtitle">Manage Users</p>
-                  </div>
-                </div>
-                <div className="nav-card" onClick={(e) => handleMenuClick("setPrices", e)}>
-                  <div className="nav-card-icon">
-                    <DollarSign size={32} />
-                  </div>
-                  <div className="nav-card-content">
-                    <h3 className="nav-card-title">Set Prices</h3>
-                    <p className="nav-card-subtitle">Manage Prices</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="overview-stats">
-                <div className="stat-card">
-                  <div className="stat-icon">📦</div>
-                  <div className="stat-info">
-                    <div className="stat-value">{totalReceived.toLocaleString()}</div>
-                    <div className="stat-label">Total Received</div>
-                  </div>
-                </div>
-                <div className="stat-card">
-                  <div className="stat-icon">📊</div>
-                  <div className="stat-info">
-                    <div className="stat-value">{totalCurrentStock.toLocaleString()}</div>
-                    <div className="stat-label">Current Stock</div>
-                  </div>
-                </div>
-                <div className="stat-card">
-                  <div className="stat-icon">📈</div>
-                  <div className="stat-info">
-                    <div className="stat-value">{totalSold.toLocaleString()}</div>
-                    <div className="stat-label">Total Sold</div>
-                  </div>
-                </div>
-                <div className="stat-card">
-                  <div className="stat-icon">💰</div>
-                  <div className="stat-info">
-                    <div className="stat-value">{totalRevenue.toLocaleString()} ETB</div>
-                    <div className="stat-label">Total Revenue</div>
-                  </div>
-                </div>
-              </div>
+      {activeSection === "report" && reportData && (
+        <SectionCard padded>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-lg font-semibold text-slate-900">Complete Operations and Financial Report</h2>
+              <p className="mt-1 text-sm text-slate-500">
+                Live audit of factory receipts, warehouse inventory, and sales.
+              </p>
             </div>
-          )}
-
-          {activeSection !== "overview" &&
-            activeSection !== "users" &&
-            activeSection !== "setPrices" && (
-              <div className="content-header-section">
+            <div className="flex flex-wrap items-center gap-2">
+              {[
+                ["all", "All Time"],
+                ["monthly", "Monthly"],
+                ["6months", "6 Months"],
+                ["yearly", "Yearly"],
+              ].map(([value, label]) => (
                 <button
-                  className="btn-back"
-                  onClick={(e) => handleMenuClick("overview", e)}
-                >
-                  <ArrowLeft size={20} />
-                  Back to Overview
-                </button>
-                <div className="summary-card">
-                  <div className="summary-header">
-                    <span className="summary-icon">
-                      {activeSection === "totalReceived" && "📦"}
-                      {activeSection === "currentStock" && "📦"}
-                      {activeSection === "totalSold" && "📈"}
-                      {activeSection === "report" && "📄"}
-                    </span>
-                    <span className="summary-label">
-                      {activeSection === "totalReceived" && "Total Received"}
-                      {activeSection === "currentStock" && "Current Stock"}
-                      {activeSection === "totalSold" && "Total Sold"}
-                      {activeSection === "report" && "Total Revenue"}
-                    </span>
-                  </div>
-                  <div className="summary-value">
-                    {activeSection === "totalReceived" && totalReceived.toLocaleString()}
-                    {activeSection === "currentStock" && totalCurrentStock.toLocaleString()}
-                    {activeSection === "totalSold" && totalSold.toLocaleString()}
-                    {activeSection === "report" && `${totalRevenue.toLocaleString()} ETB`}
-                  </div>
-                  <div className="summary-footer">
-                    {activeSection === "totalReceived" && "All time"}
-                    {activeSection === "currentStock" && "In stock"}
-                    {activeSection === "totalSold" && "All time"}
-                    {activeSection === "report" && "Total earnings"}
-                  </div>
-                </div>
-              </div>
-            )}
-
-          {activeSection === "totalReceived" && (
-            <div className="records-card">
-              <div className="records-header">
-                <div>
-                  <h2 className="records-title">Received Stock Records</h2>
-                  <p className="records-subtitle">
-                    All water bottles received from the factory (Live Database Sync).
-                  </p>
-                </div>
-                <button
+                  key={value}
                   type="button"
-                  onClick={loadReceivedStock}
-                  disabled={loadingReceived}
-                  className="btn-back"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "0.4rem",
-                    padding: "0.45rem 0.85rem",
-                    fontSize: "0.825rem",
-                    cursor: "pointer",
-                  }}
-                  title="Refresh records from Supabase"
+                  className={reportFilter === value ? pillActiveClass : pillIdleClass}
+                  onClick={() => setReportFilter(value)}
                 >
-                  <RefreshCw size={14} className={loadingReceived ? "animate-spin" : ""} />
-                  <span>{loadingReceived ? "Refreshing..." : "Refresh"}</span>
+                  {label}
                 </button>
-              </div>
-              <div className="table-container">
-                <table className="stock-table">
-                  <thead>
-                    <tr>
-                      <th>Category (Liters)</th>
-                      <th>Quantity (Cases)</th>
-                      <th>Unit Price</th>
-                      <th>Delivery Date</th>
-                      <th>Store Keeper Name</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {loadingReceived ? (
-                      <tr>
-                        <td
-                          colSpan="5"
-                          style={{
-                            textAlign: "center",
-                            padding: "2rem",
-                            color: "#64748b",
-                          }}
-                        >
-                          Loading received stock from database...
-                        </td>
-                      </tr>
-                    ) : getFilteredReportData().totalReceived.length === 0 ? (
-                      <tr>
-                        <td
-                          colSpan="5"
-                          style={{
-                            textAlign: "center",
-                            padding: "2rem",
-                            color: "#64748b",
-                          }}
-                        >
-                          No factory delivery records found in the database.
-                        </td>
-                      </tr>
-                    ) : (
-                      getFilteredReportData().totalReceived.map((record, index) => (
-                        <tr key={record.id || index}>
-                          <td>
-                            <strong>{record.category}</strong>
-                          </td>
-                          <td>{record.quantity.toLocaleString()}</td>
-                          <td>{record.unitPrice.toLocaleString()} ETB</td>
-                          <td>{record.date}</td>
-                          <td>{record.storeKeeperName}</td>
-                        </tr>
-                      ))
-                    )}
-                  </tbody>
-                </table>
-              </div>
+              ))}
+              {refreshButton(refreshAllReportData, refreshingReport, "Refresh")}
             </div>
-          )}
+          </div>
+        </SectionCard>
+      )}
 
-          {activeSection === "currentStock" && (
-            <div className="records-card">
-              <div className="records-header">
-                <div>
-                  <h2 className="records-title">Current Warehouse Stock Records</h2>
-                  <p className="records-subtitle">
-                    Live inventory on hand per bottle category (Supabase Sync).
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={loadCurrentStock}
-                  disabled={loadingCurrentStock}
-                  className="btn-back"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "0.4rem",
-                    padding: "0.45rem 0.85rem",
-                    fontSize: "0.825rem",
-                    cursor: "pointer",
-                  }}
-                  title="Refresh stock from Supabase"
-                >
-                  <RefreshCw
-                    size={14}
-                    className={loadingCurrentStock ? "animate-spin" : ""}
-                  />
-                  <span>{loadingCurrentStock ? "Refreshing..." : "Refresh"}</span>
-                </button>
-              </div>
-              <div className="table-container">
-                <table className="stock-table">
-                  <thead>
-                    <tr>
-                      <th>Category (Size)</th>
-                      <th>Quantity (Cases)</th>
-                      <th>Unit Price</th>
-                      <th>Total Value</th>
-                      <th>Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {loadingCurrentStock ? (
-                      <tr>
-                        <td
-                          colSpan="5"
-                          style={{
-                            textAlign: "center",
-                            padding: "2rem",
-                            color: "#64748b",
-                          }}
-                        >
-                          Loading current stock from database...
-                        </td>
-                      </tr>
-                    ) : currentStockData.length === 0 ? (
-                      <tr>
-                        <td
-                          colSpan="5"
-                          style={{
-                            textAlign: "center",
-                            padding: "2rem",
-                            color: "#64748b",
-                          }}
-                        >
-                          No current inventory records found in database.
-                        </td>
-                      </tr>
-                    ) : (
-                      currentStockData.map((record) => {
-                        const isLowStock = record.quantity <= 15;
-                        const isOut = record.quantity === 0;
-                        return (
-                          <tr key={record.productId}>
-                            <td>
-                              <strong>{record.category}</strong>
-                            </td>
-                            <td>{record.quantity.toLocaleString()} cases</td>
-                            <td>{record.unitPrice.toLocaleString()} ETB</td>
-                            <td>{record.price.toLocaleString()} ETB</td>
-                            <td>
-                              {isOut ? (
-                                <span
-                                  style={{
-                                    display: "inline-block",
-                                    padding: "0.2rem 0.5rem",
-                                    borderRadius: "0.25rem",
-                                    fontSize: "0.75rem",
-                                    fontWeight: 600,
-                                    backgroundColor: "#fee2e2",
-                                    color: "#991b1b",
-                                  }}
-                                >
-                                  Out of Stock
-                                </span>
-                              ) : isLowStock ? (
-                                <span
-                                  style={{
-                                    display: "inline-block",
-                                    padding: "0.2rem 0.5rem",
-                                    borderRadius: "0.25rem",
-                                    fontSize: "0.75rem",
-                                    fontWeight: 600,
-                                    backgroundColor: "#fef3c7",
-                                    color: "#92400e",
-                                  }}
-                                >
-                                  Low Stock
-                                </span>
-                              ) : (
-                                <span
-                                  style={{
-                                    display: "inline-block",
-                                    padding: "0.2rem 0.5rem",
-                                    borderRadius: "0.25rem",
-                                    fontSize: "0.75rem",
-                                    fontWeight: 600,
-                                    backgroundColor: "#dcfce7",
-                                    color: "#166534",
-                                  }}
-                                >
-                                  In Stock
-                                </span>
-                              )}
-                            </td>
-                          </tr>
-                        );
-                      })
-                    )}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          )}
+      {activeSection === "users" && (
+        <UserManagement onBack={(e) => handleMenuClick("overview", e)} />
+      )}
 
-          {activeSection === "totalSold" && (
-            <div className="records-card">
-              <div className="records-header">
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%", flexWrap: "wrap", gap: "12px" }}>
-                  <div>
-                    <h2 className="records-title">Sold Stock Records</h2>
-                    <p className="records-subtitle">
-                      All water bottles sold by sales representatives (Live Database Sync).
-                    </p>
-                  </div>
-                  <div className="filter-buttons" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                    <button className={`filter-btn ${soldFilter === "all" ? "active" : ""}`} onClick={() => setSoldFilter("all")}>
-                      All
-                    </button>
-                    <button className={`filter-btn ${soldFilter === "weekly" ? "active" : ""}`} onClick={() => setSoldFilter("weekly")}>
-                      Weekly
-                    </button>
-                    <button className={`filter-btn ${soldFilter === "monthly" ? "active" : ""}`} onClick={() => setSoldFilter("monthly")}>
-                      Monthly
-                    </button>
-                    <button className={`filter-btn ${soldFilter === "yearly" ? "active" : ""}`} onClick={() => setSoldFilter("yearly")}>
-                      Yearly
-                    </button>
-                    <button
-                      type="button"
-                      onClick={loadSoldStock}
-                      disabled={loadingSold}
-                      className="btn-back"
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "0.4rem",
-                        padding: "0.45rem 0.85rem",
-                        fontSize: "0.825rem",
-                        cursor: "pointer",
-                      }}
-                      title="Refresh sales records from Supabase"
-                    >
-                      <RefreshCw size={14} className={loadingSold ? "animate-spin" : ""} />
-                      <span>{loadingSold ? "Refreshing..." : "Refresh"}</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-              <div className="table-container">
-                <table className="stock-table">
-                  <thead>
-                    <tr>
-                      <th>Category (Size)</th>
-                      <th>Quantity (Cases)</th>
-                      <th>Sales Representative</th>
-                      <th>Sale Date</th>
-                      <th>Total Revenue</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {loadingSold ? (
-                      <tr>
-                        <td
-                          colSpan="5"
-                          style={{
-                            textAlign: "center",
-                            padding: "2rem",
-                            color: "#64748b",
-                          }}
-                        >
-                          Loading sales transactions from database...
-                        </td>
-                      </tr>
-                    ) : getFilteredSoldData().length === 0 ? (
-                      <tr>
-                        <td
-                          colSpan="5"
-                          style={{
-                            textAlign: "center",
-                            padding: "2rem",
-                            color: "#64748b",
-                          }}
-                        >
-                          No sales transactions found in database for this period.
-                        </td>
-                      </tr>
-                    ) : (
-                      getFilteredSoldData().map((record, index) => (
-                        <tr key={record.id || index}>
-                          <td>
-                            <strong>{record.category}</strong>
-                          </td>
-                          <td>{record.quantity.toLocaleString()} cases</td>
-                          <td>{record.salesPersonName}</td>
-                          <td>{record.date}</td>
-                          <td>
-                            <strong>{record.price.toLocaleString()} ETB</strong>
-                          </td>
-                        </tr>
-                      ))
-                    )}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          )}
-
-          {activeSection === "report" && reportData && (
-            <div className="report-container" style={{ display: "flex", flexDirection: "column", gap: "24px", width: "100%" }}>
-              <div className="records-card">
-                <div className="records-header">
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%", flexWrap: "wrap", gap: "16px" }}>
-                    <div>
-                      <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                        <BarChart3 size={28} color="#2563eb" />
-                        <h2 className="records-title" style={{ margin: 0 }}>
-                          Complete Operations & Financial Report
-                        </h2>
-                      </div>
-                      <p className="records-subtitle" style={{ marginTop: "4px" }}>
-                        Live audit reconciling factory supply receipts, current warehouse inventory, and sales distribution.
-                      </p>
-                    </div>
-                    <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap" }}>
-                      <div className="filter-buttons">
-                        <button
-                          className={`filter-btn ${reportFilter === "all" ? "active" : ""}`}
-                          onClick={() => setReportFilter("all")}
-                        >
-                          All Time
-                        </button>
-                        <button
-                          className={`filter-btn ${reportFilter === "monthly" ? "active" : ""}`}
-                          onClick={() => setReportFilter("monthly")}
-                        >
-                          Monthly
-                        </button>
-                        <button
-                          className={`filter-btn ${reportFilter === "6months" ? "active" : ""}`}
-                          onClick={() => setReportFilter("6months")}
-                        >
-                          6 Months
-                        </button>
-                        <button
-                          className={`filter-btn ${reportFilter === "yearly" ? "active" : ""}`}
-                          onClick={() => setReportFilter("yearly")}
-                        >
-                          Yearly
-                        </button>
-                        <button
-                          type="button"
-                          onClick={refreshAllReportData}
-                          disabled={refreshingReport}
-                          className="btn-back"
-                          style={{
-                            display: "inline-flex",
-                            alignItems: "center",
-                            gap: "0.4rem",
-                            padding: "0.45rem 0.85rem",
-                            fontSize: "0.825rem",
-                            cursor: "pointer",
-                          }}
-                        >
-                          <RefreshCw size={14} className={refreshingReport ? "animate-spin" : ""} />
-                          <span>{refreshingReport ? "Refreshing..." : "Refresh"}</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {activeSection === "users" && (
-            <div className="w-full">
-              <UserManagement onBack={(e) => handleMenuClick("overview", e)} />
-            </div>
-          )}
-
-          {activeSection === "setPrices" && (
-            <div className="w-full">
-              <PriceSetting onBack={(e) => handleMenuClick("overview", e)} initialTab="base" />
-            </div>
-          )}
-        </div>
-      </div>
+      {activeSection === "setPrices" && (
+        <PriceSetting onBack={(e) => handleMenuClick("overview", e)} initialTab="base" />
+      )}
 
       {showSettings && (
-        <div className="modal-overlay" onClick={() => setShowSettings(false)}>
-          <div className="settings-modal" ref={settingsModalRef} onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header">
-              <h2 className="modal-title">Settings</h2>
-              <button className="modal-close-btn" onClick={() => setShowSettings(false)}>
-                <X size={24} />
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4"
+          onClick={() => setShowSettings(false)}
+        >
+          <div
+            className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white shadow-xl"
+            ref={settingsModalRef}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
+              <h2 className="text-lg font-semibold text-slate-900">Settings</h2>
+              <button
+                type="button"
+                className="rounded-lg p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                onClick={() => setShowSettings(false)}
+              >
+                <X size={20} />
               </button>
             </div>
-            <div className="modal-content">
-              <div className="settings-section">
-                <h3 className="settings-section-title">
-                  <Lock size={20} />
-                  Change Password
-                </h3>
-                <form onSubmit={handlePasswordChange} className="password-form">
-                  <div className="form-group">
-                    <label htmlFor="currentPassword">Current Password</label>
-                    <div className="password-input-wrapper">
+            <div className="px-6 py-5">
+              <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-900">
+                <Lock size={18} className="text-blue-600" />
+                Change Password
+              </h3>
+              <form onSubmit={handlePasswordChange} className="space-y-4">
+                {[
+                  ["currentPassword", "Current Password", showCurrentPassword, setShowCurrentPassword, "Enter current password"],
+                  ["newPassword", "New Password", showNewPassword, setShowNewPassword, "Enter new password (min 8 characters)"],
+                  ["confirmPassword", "Confirm New Password", showConfirmPassword, setShowConfirmPassword, "Confirm new password"],
+                ].map(([name, label, visible, setVisible, placeholder]) => (
+                  <div key={name}>
+                    <label htmlFor={name} className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      {label}
+                    </label>
+                    <div className="relative">
                       <input
-                        type={showCurrentPassword ? "text" : "password"}
-                        id="currentPassword"
-                        name="currentPassword"
-                        value={passwordForm.currentPassword}
+                        type={visible ? "text" : "password"}
+                        id={name}
+                        name={name}
+                        value={passwordForm[name]}
                         onChange={handleInputChange}
-                        className="form-input"
-                        placeholder="Enter current password"
+                        className={`${fieldClass} pr-11`}
+                        placeholder={placeholder}
                       />
                       <button
                         type="button"
-                        className="password-toggle"
-                        onClick={() => setShowCurrentPassword(!showCurrentPassword)}
+                        className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-700"
+                        onClick={() => setVisible(!visible)}
                       >
-                        {showCurrentPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                        {visible ? <EyeOff size={18} /> : <Eye size={18} />}
                       </button>
                     </div>
                   </div>
-                  <div className="form-group">
-                    <label htmlFor="newPassword">New Password</label>
-                    <div className="password-input-wrapper">
-                      <input
-                        type={showNewPassword ? "text" : "password"}
-                        id="newPassword"
-                        name="newPassword"
-                        value={passwordForm.newPassword}
-                        onChange={handleInputChange}
-                        className="form-input"
-                        placeholder="Enter new password (min 8 characters)"
-                      />
-                      <button
-                        type="button"
-                        className="password-toggle"
-                        onClick={() => setShowNewPassword(!showNewPassword)}
-                      >
-                        {showNewPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-                      </button>
-                    </div>
-                  </div>
-                  <div className="form-group">
-                    <label htmlFor="confirmPassword">Confirm New Password</label>
-                    <div className="password-input-wrapper">
-                      <input
-                        type={showConfirmPassword ? "text" : "password"}
-                        id="confirmPassword"
-                        name="confirmPassword"
-                        value={passwordForm.confirmPassword}
-                        onChange={handleInputChange}
-                        className="form-input"
-                        placeholder="Confirm new password"
-                      />
-                      <button
-                        type="button"
-                        className="password-toggle"
-                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                      >
-                        {showConfirmPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-                      </button>
-                    </div>
-                  </div>
-                  {passwordError && <div className="form-error">{passwordError}</div>}
-                  {passwordSuccess && <div className="form-success">{passwordSuccess}</div>}
-                  <div className="form-actions">
-                    <button
-                      type="button"
-                      className="btn-cancel"
-                      onClick={() => setShowSettings(false)}
-                    >
-                      Cancel
-                    </button>
-                    <button type="submit" className="btn-submit">
-                      Change Password
-                    </button>
-                  </div>
-                </form>
-              </div>
+                ))}
+                {passwordError && <div className={alertErrorClass}>{passwordError}</div>}
+                {passwordSuccess && <div className={alertSuccessClass}>{passwordSuccess}</div>}
+                <div className="flex justify-end gap-2 pt-2">
+                  <button type="button" className={secondaryButtonClass} onClick={() => setShowSettings(false)}>
+                    Cancel
+                  </button>
+                  <button type="submit" className={primaryButtonClass}>
+                    Change Password
+                  </button>
+                </div>
+              </form>
             </div>
           </div>
         </div>

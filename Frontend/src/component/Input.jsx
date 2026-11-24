@@ -1,10 +1,12 @@
+import { fieldClass } from "./ui/ui";
+
 export default function Input({
-  type = 'text',
+  type = "text",
   placeholder,
   value,
   onChange,
-  className = '',
-  required = false
+  className = "",
+  required = false,
 }) {
   return (
     <input
@@ -13,7 +15,7 @@ export default function Input({
       value={value}
       onChange={onChange}
       required={required}
-      className={`w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all duration-300 bg-white/80 backdrop-blur-sm ${className}`}
+      className={`${fieldClass} ${className}`}
     />
   );
 }

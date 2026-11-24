@@ -4,7 +4,7 @@ import {
   UserPlus, User, Mail, Lock, Phone, Shield, CheckCircle2, AlertCircle, Loader2
 } from 'lucide-react';
 
-const UserManagement = ({ onBack: _onBack }) => {
+const UserManagement = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',

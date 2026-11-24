@@ -43,7 +43,7 @@ const isRole = (userRole, targetRole) => {
 const RoutingPages = ({ user, setUser, loading, onLogout }) => {
   if (loading) {
     return (
-      <div className="h-screen flex items-center justify-center bg-gray-50 text-gray-600 font-sans">
+      <div className="flex h-screen items-center justify-center bg-gradient-to-br from-blue-50 via-indigo-50 to-sky-100 text-slate-600">
         <div className="flex flex-col items-center gap-3">
           <div className="w-9 h-9 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
           <span className="text-sm font-medium text-gray-700">Loading water distribution system...</span>

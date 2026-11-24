@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { loginUser } from "../../api/authService.js";
 import { Lock, Mail, AlertCircle, Loader2, Droplet, ShieldCheck } from "lucide-react";
 import { getRoleDashboard } from "../../Routing/RoutingPages";
+import { fieldClass, primaryButtonClass } from "../../component/ui/ui";
 
 export default function Login({ onLoginSuccess }) {
   const navigate = useNavigate();
@@ -33,21 +34,21 @@ export default function Login({ onLoginSuccess }) {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-indigo-100 to-blue-100 px-4 py-12 relative overflow-hidden">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-sky-100 px-4 py-12">
       <div className="absolute -top-40 -left-40 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
       <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-      <div className="max-w-md w-full bg-white backdrop-blur-xl p-8 rounded-2xl border border-blue-200 shadow-2xl relative z-10">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 bg-blue-600/20 text-blue-600 rounded-2xl mb-4 border border-blue-200 shadow-inner">
+      <div className="relative z-10 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+        <div className="mb-8 text-center">
+          <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-100 bg-blue-50 text-blue-600">
             <Droplet className="w-7 h-7" />
           </div>
-          <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">Water Distribution System</h2>
-          <p className="text-xs text-slate-500 mt-1.5 uppercase tracking-wider font-medium">Enterprise Management Portal</p>
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Water Distribution System</h2>
+          <p className="mt-1.5 text-xs font-semibold uppercase tracking-widest text-slate-500">Enterprise Management Portal</p>
         </div>
 
         {error && (
-          <div className="mb-6 p-4 bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl flex items-center gap-3 animate-shake">
+          <div className="mb-6 flex items-center gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
             <AlertCircle className="w-5 h-5 shrink-0 text-red-500" />
             <span>{error}</span>
           </div>
@@ -64,7 +65,7 @@ export default function Login({ onLoginSuccess }) {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@company.com"
                 required
-                className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+                className={`${fieldClass} py-3 pl-11`}
               />
             </div>
           </div>
@@ -79,7 +80,7 @@ export default function Login({ onLoginSuccess }) {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 required
-                className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+                className={`${fieldClass} py-3 pl-11`}
               />
             </div>
           </div>
@@ -87,7 +88,7 @@ export default function Login({ onLoginSuccess }) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold rounded-xl shadow-lg shadow-blue-600/25 transition-all duration-200 flex items-center justify-center gap-2 text-sm disabled:opacity-50 cursor-pointer active:scale-[0.99]"
+            className={`${primaryButtonClass} w-full py-3.5`}
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
             <span>{loading ? "Signing in..." : "Sign In to Dashboard"}</span>
