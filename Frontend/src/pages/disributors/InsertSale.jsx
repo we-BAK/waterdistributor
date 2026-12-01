@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
-import { CheckCircle2, AlertCircle, RefreshCw, User, Truck } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { ArrowLeft, CheckCircle2, AlertCircle, RefreshCw, User, Truck } from "lucide-react";
 import { fetchActiveSalesReps, fetchAssignedStock, recordSale } from "../../api/salesService";
 
-export default function InsertSale() {
+export default function InsertSale({ onBack }) {
+  const navigate = useNavigate();
   const [reps, setReps] = useState([]);
   const [repId, setRepId] = useState("");
   const [stock, setStock] = useState(null);
@@ -80,18 +82,34 @@ export default function InsertSale() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-100 to-blue-100 text-slate-900 max-w-4xl mx-auto space-y-6 p-4 sm:p-6 font-sans">
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-lg flex items-center justify-between">
-        <h1 className="text-2xl font-bold flex items-center gap-2 text-slate-900">
-          <Truck className="w-6 h-6 text-blue-600" />
-          Record Daily Sale
-        </h1>
+    <div
+      className={
+        onBack
+          ? "space-y-6 font-sans text-slate-900"
+          : "min-h-screen bg-gradient-to-br from-sky-50 via-slate-50 to-cyan-50 text-slate-900 max-w-4xl mx-auto space-y-6 p-4 sm:p-6 font-sans"
+      }
+    >
+      <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => (onBack ? onBack() : navigate("/Sales"))}
+            className="inline-flex cursor-pointer items-center gap-2 px-3 py-1.5 text-sm font-medium text-slate-700 bg-slate-100 border border-slate-200 rounded-xl hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700 transition-all shrink-0"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to Dashboard</span>
+          </button>
+          <h1 className="text-xl sm:text-2xl font-bold flex items-center gap-2 text-slate-900">
+            <Truck className="w-6 h-6 text-sky-700" />
+            Record Daily Sale
+          </h1>
+        </div>
         <div className="flex items-center gap-3">
           <User className="w-4 h-4 text-slate-500" />
           <select
             value={repId}
             onChange={(e) => handleRepChange(e.target.value)}
-            className="bg-white border border-slate-200 rounded-xl px-2 py-1 text-sm text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none"
+            className="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-sky-600 outline-none"
           >
             {reps.map((r) => (
               <option key={r.id} value={r.id}>
@@ -100,9 +118,10 @@ export default function InsertSale() {
             ))}
           </select>
           <button
+            type="button"
             onClick={() => handleRepChange(repId)}
             disabled={saving}
-            className="flex items-center gap-1 px-3 py-1.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 disabled:opacity-50 transition-colors"
+            className="flex cursor-pointer items-center gap-1.5 px-3.5 py-2 bg-sky-700 text-white text-sm font-semibold rounded-xl hover:bg-sky-600 disabled:opacity-50 transition-colors"
           >
             <RefreshCw className={`w-4 h-4 ${saving ? "animate-spin" : ""}`} />
             Refresh

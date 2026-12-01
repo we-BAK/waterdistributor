@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Package,
   Droplets,
@@ -11,6 +12,7 @@ import {
   Search,
   Filter,
   Layers,
+  ArrowLeft,
   ArrowRight,
   TrendingUp,
   Tag,
@@ -35,7 +37,8 @@ const formatSizeName = (sizeName) => {
   return s;
 };
 
-export default function AssignedStock() {
+export default function AssignedStock({ onBack }) {
+  const navigate = useNavigate();
   // Sales Reps & active rep state
   const [salesReps, setSalesReps] = useState([]);
   const [selectedRepId, setSelectedRepId] = useState("");
@@ -134,37 +137,53 @@ export default function AssignedStock() {
   }, [stockData.batches, duration, searchQuery]);
 
   return (
-    <div className="w-full max-w-7xl mx-auto space-y-8 pb-16 font-sans text-gray-900">
+    <div
+      className={
+        onBack
+          ? "space-y-6 font-sans text-slate-900"
+          : "w-full max-w-7xl mx-auto space-y-6 p-4 sm:p-6 pb-16 font-sans text-slate-900"
+      }
+    >
       {/* Top Header & Representative Selector */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-gray-200 pb-5">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <span className="p-2 rounded-xl bg-blue-50 text-blue-600 border border-blue-200">
-              <Package className="w-6 h-6" />
-            </span>
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-gray-900">
-                የተቀበሉ ቦታሎች (Assigned Stock)
-              </h1>
-              <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
-                Exact quantity, categories, and volume of water bottles assigned to you by the warehouse storekeeper.
-              </p>
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div className="flex items-start sm:items-center gap-3">
+          <button
+            type="button"
+            onClick={() => (onBack ? onBack() : navigate("/Sales"))}
+            className="inline-flex cursor-pointer items-center gap-2 px-3 py-1.5 text-sm font-medium text-slate-700 bg-slate-100 border border-slate-200 rounded-xl hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700 transition-all shrink-0"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to Dashboard</span>
+          </button>
+          <div>
+            <div className="flex items-center gap-2.5">
+              <span className="p-2 rounded-xl bg-sky-50 text-sky-700 border border-sky-100">
+                <Package className="w-5 h-5" />
+              </span>
+              <div>
+                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+                  የተቀበሉ ቦታሎች (Assigned Stock)
+                </h1>
+                <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                  Exact quantity, categories, and volume of water bottles assigned to you by the warehouse storekeeper.
+                </p>
+              </div>
             </div>
           </div>
         </div>
 
         {/* Representative Selector & Refresh */}
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-gray-300 shadow-xs">
-            <User className="w-4 h-4 text-blue-600 shrink-0" />
-            <label htmlFor="repSelect" className="text-xs font-semibold text-gray-600 shrink-0">
+          <div className="flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
+            <User className="w-4 h-4 text-sky-700 shrink-0" />
+            <label htmlFor="repSelect" className="text-xs font-semibold text-slate-600 shrink-0">
               Representative:
             </label>
             <select
               id="repSelect"
               value={selectedRepId}
               onChange={(e) => handleRepChange(e.target.value)}
-              className="text-sm font-bold text-gray-900 bg-transparent focus:outline-none cursor-pointer"
+              className="text-sm font-bold text-slate-900 bg-transparent focus:outline-none cursor-pointer"
             >
               {salesReps.map((rep) => (
                 <option key={rep.id} value={rep.id}>
@@ -175,12 +194,13 @@ export default function AssignedStock() {
           </div>
 
           <button
+            type="button"
             onClick={() => loadRepsAndStock(true)}
             disabled={refreshing}
-            className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-50 disabled:opacity-50 transition-colors"
+            className="inline-flex cursor-pointer items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-sky-700 rounded-xl shadow-sm hover:bg-sky-600 disabled:opacity-50 transition-colors"
             title="Refresh Assigned Stock"
           >
-            <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin text-blue-600" : ""}`} />
+            <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin" : ""}`} />
             <span>{refreshing ? "Refreshing..." : "Refresh"}</span>
           </button>
         </div>

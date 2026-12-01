@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Truck,
   Package,
@@ -15,6 +16,7 @@ import {
   X,
   Loader2,
   Layers,
+  ArrowLeft,
   ArrowRight,
   TrendingUp,
   FileCheck,
@@ -41,7 +43,8 @@ const formatSizeName = (sizeName) => {
   return s;
 };
 
-export default function DistributeStock() {
+export default function DistributeStock({ onBack }) {
+  const navigate = useNavigate();
   // Data state
   const [productTypes, setProductTypes] = useState([]);
   const [currentStock, setCurrentStock] = useState([]);
@@ -274,31 +277,49 @@ export default function DistributeStock() {
   }, [currentStock]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-100 to-blue-100 text-slate-900 w-full max-w-7xl mx-auto space-y-8 pb-16 font-sans">
+    <div
+      className={
+        onBack
+          ? "space-y-6 font-sans text-slate-900"
+          : "min-h-screen bg-gradient-to-br from-sky-50 via-slate-50 to-cyan-50 text-slate-900 w-full max-w-7xl mx-auto space-y-6 p-4 sm:p-6 pb-16 font-sans"
+      }
+    >
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-700 pb-5">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <span className="p-2 rounded-xl bg-blue-500/20 text-blue-600 border border-blue-500/30">
-              <Truck className="w-6 h-6" />
-            </span>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-              Distribute Stock to Sales
-            </h1>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div className="flex items-start sm:items-center gap-3">
+          <button
+            type="button"
+            onClick={() => (onBack ? onBack() : navigate("/StockKeeper"))}
+            className="inline-flex cursor-pointer items-center gap-2 px-3 py-1.5 text-sm font-medium text-slate-700 bg-slate-100 border border-slate-200 rounded-xl hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700 transition-all shrink-0"
+            title="Back to Stock Keeper Dashboard"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to Dashboard</span>
+          </button>
+          <div>
+            <div className="flex items-center gap-2.5">
+              <span className="p-2 rounded-xl bg-sky-50 text-sky-700 border border-sky-100">
+                <Truck className="w-5 h-5" />
+              </span>
+              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+                Distribute Stock to Sales
+              </h1>
+            </div>
+            <p className="text-xs sm:text-sm text-slate-500 mt-1">
+              Assign physical water bottle cases to sales representatives for daily distribution routes.
+            </p>
           </div>
-          <p className="text-sm text-slate-600 mt-1">
-            Assign physical water bottle cases to sales representatives for daily distribution routes.
-          </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 self-start sm:self-auto">
           <button
+            type="button"
             onClick={() => loadAllData(true)}
             disabled={refreshing}
-            className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-600 bg-white border border-slate-600 rounded-lg hover:bg-slate-50 disabled:opacity-50 transition-colors"
+            className="inline-flex cursor-pointer items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-sky-700 rounded-xl hover:bg-sky-600 disabled:opacity-50 transition-colors shadow-sm"
             title="Refresh Stock and Representatives"
           >
-            <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin text-blue-600" : ""}`} />
+            <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin" : ""}`} />
             <span>{refreshing ? "Refreshing..." : "Refresh"}</span>
           </button>
         </div>

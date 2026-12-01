@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { useOutletContext } from "react-router-dom";
+import { useNavigate, useOutletContext } from "react-router-dom";
 import {
   BarChart3,
+  ArrowLeft,
   RefreshCw,
   Search,
   Filter,
@@ -25,7 +26,8 @@ const formatSizeName = (sizeName) => {
   return s;
 };
 
-export default function SellingHistory() {
+export default function SellingHistory({ onBack }) {
+  const navigate = useNavigate();
   const outletCtx = useOutletContext();
   const currentUser = outletCtx?.user;
   const isSalesRole = currentUser?.role?.trim().toLowerCase() === "sales";
@@ -198,12 +200,26 @@ export default function SellingHistory() {
   const totalOrdersCount = new Set(filteredSales.map((r) => r.saleId)).size;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-100 to-blue-100 text-slate-900 space-y-6 p-4 sm:p-6 max-w-7xl mx-auto font-sans">
+    <div
+      className={
+        onBack
+          ? "space-y-6 font-sans text-slate-900"
+          : "min-h-screen bg-gradient-to-br from-sky-50 via-slate-50 to-cyan-50 text-slate-900 space-y-6 p-4 sm:p-6 max-w-7xl mx-auto font-sans"
+      }
+    >
       {/* Top Header Card */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-lg">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 bg-blue-500/20 text-blue-600 rounded-xl border border-blue-500/30">
-            <BarChart3 size={24} />
+          <button
+            type="button"
+            onClick={() => (onBack ? onBack() : navigate("/Sales"))}
+            className="inline-flex cursor-pointer items-center gap-2 px-3 py-1.5 text-sm font-medium text-slate-700 bg-slate-100 border border-slate-200 rounded-xl hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700 transition-all shrink-0"
+          >
+            <ArrowLeft size={16} />
+            <span>Back to Dashboard</span>
+          </button>
+          <div className="p-2.5 bg-sky-50 text-sky-700 rounded-xl border border-sky-100">
+            <BarChart3 size={22} />
           </div>
           <div>
             <h1 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
@@ -221,7 +237,7 @@ export default function SellingHistory() {
           type="button"
           onClick={() => loadHistory(true)}
           disabled={loading || refreshing}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-slate-900 bg-blue-600 hover:bg-blue-500 active:scale-95 disabled:opacity-50 rounded-xl shadow-lg shadow-blue-600/25 transition-all cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-sky-700 hover:bg-sky-600 active:scale-95 disabled:opacity-50 rounded-xl shadow-sm transition-all cursor-pointer self-start sm:self-auto"
         >
           <RefreshCw size={16} className={refreshing ? "animate-spin" : ""} />
           <span>{refreshing ? "እያደሰ ነው..." : "ያድሱ (Refresh)"}</span>

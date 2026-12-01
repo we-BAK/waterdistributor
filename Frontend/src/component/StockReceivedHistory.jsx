@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { fetchStockReceiptHistory } from "../api/inventoryService";
 
-const StockReceivedHistory = () => {
+const StockReceivedHistory = ({ onBack }) => {
   const navigate = useNavigate();
 
   const [receipts, setReceipts] = useState([]);
@@ -147,13 +147,19 @@ const StockReceivedHistory = () => {
   const uniqueBatches = new Set(filteredRows.map((r) => r.receiptId)).size;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-100 to-blue-100 text-slate-900 space-y-6 p-4 sm:p-6 max-w-7xl mx-auto font-sans">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-lg">
+    <div
+      className={
+        onBack
+          ? "space-y-6 font-sans text-slate-900"
+          : "min-h-screen bg-gradient-to-br from-sky-50 via-slate-50 to-cyan-50 text-slate-900 space-y-6 p-4 sm:p-6 max-w-7xl mx-auto font-sans"
+      }
+    >
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={() => navigate("/StockKeeper")}
-            className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-slate-600 bg-slate-100 border border-slate-200 rounded-lg hover:bg-slate-200 transition-all"
+            onClick={() => (onBack ? onBack() : navigate("/StockKeeper"))}
+            className="inline-flex cursor-pointer items-center gap-2 px-3 py-1.5 text-sm font-medium text-slate-700 bg-slate-100 border border-slate-200 rounded-xl hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700 transition-all"
             title="Back to Stock Keeper Dashboard"
           >
             <ArrowLeft size={16} />

@@ -6,9 +6,12 @@ import logo from "../../assets/download.png";
 const Layout = ({ user, onLogout }) => {
   const location = useLocation();
   const normalizedPath = location.pathname.toLowerCase().replace(/\/+$/, "");
-  const isOwnerShell = normalizedPath === "/owner";
+  const isDashboardShell =
+    normalizedPath === "/owner" ||
+    normalizedPath === "/stockkeeper" ||
+    normalizedPath === "/sales";
 
-  if (isOwnerShell) {
+  if (isDashboardShell) {
     return (
       <div className="min-h-screen bg-slate-100 text-slate-900">
         <main className="mx-auto w-full max-w-[1440px] p-2 sm:p-4 lg:p-6">
