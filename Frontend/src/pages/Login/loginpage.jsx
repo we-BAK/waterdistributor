@@ -118,7 +118,7 @@ export default function Login({ onLoginSuccess }) {
             </div>
 
             <h2 className="text-2xl font-bold leading-tight tracking-tight text-white sm:text-[1.7rem]">
-              Water Distribution &amp; Network Management
+              Water Distribution
             </h2>
 
             <div className="border-t border-white/15 pt-3 font-mono text-[11px] tracking-wider text-sky-100/80">
